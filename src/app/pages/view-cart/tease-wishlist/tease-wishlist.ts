@@ -1,45 +1,34 @@
 import { Component, inject } from '@angular/core';
-import { ViewPanel } from '../../../directives/view-panel';
-import { MatButton } from '@angular/material/button';
-import { EcommerceStore } from '../../../ecommerce-store';
-import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
+import { MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { ViewPanel } from '../../../directives/view-panel';
+import { EcommerceStore } from '../../../ecommerce-store';
 
 @Component({
-  selector: 'app-tease-whishlist',
+  selector: 'app-tease-wishlist',
   imports: [ViewPanel, MatButton, MatIcon, RouterLink],
   template: `
-    <div appViewPanel class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <div class="flex items-start gap-3 sm:items-center">
-        <mat-icon class="!text-red-500 shrink-0">favorite_border</mat-icon>
-        <div class="min-w-0">
-          <h2 class="text-lg font-bold break-words sm:text-xl">Wishlist ({{ store.wishlistCount() }})</h2>
-          <p class="text-sm text-gray-500">
-            You have {{ store.wishlistCount() }} items saved for later.
-          </p>
-        </div>
+    <aside appViewPanel class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-center gap-3">
+        <mat-icon class="text-magenta" aria-hidden="true">favorite</mat-icon>
+        <p>
+          <span class="font-semibold">
+            {{ store.wishlistCount() }} {{ store.wishlistCount() === 1 ? 'item' : 'items' }} in your wishlist.
+          </span>
+          <span class="text-muted"> Move them here when you are ready.</span>
+        </p>
       </div>
-      <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
-        <button
-          matButton
-          routerLink="/wishlist"
-          class="w-full text-sm font-medium text-blue-600 hover:underline sm:w-auto"
-        >
-          View All
-        </button>
-        <button
-          matButton="filled"
-          class="flex w-full items-center justify-center gap-2 sm:w-auto"
-          (click)="store.addWishlistToCart()"
-        >
-          <mat-icon>shopping_cart</mat-icon>
-          Add All to the cart
+      <div class="flex flex-wrap gap-2">
+        <a matButton routerLink="/wishlist">View wishlist</a>
+        <button matButton="outlined" (click)="store.addWishlistToCart()">
+          <mat-icon>add_shopping_cart</mat-icon>
+          Add available items
         </button>
       </div>
-    </div>
+    </aside>
   `,
-  styles: ``,
 })
-export class TeaseWhishlist {
+export class TeaseWishlist {
   store = inject(EcommerceStore);
 }

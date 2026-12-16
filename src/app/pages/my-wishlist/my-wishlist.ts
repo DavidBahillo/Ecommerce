@@ -1,72 +1,68 @@
-import { Component, effect, inject } from '@angular/core';
-import { BackButton } from '../../components/back-button/back-button';
-import { EcommerceStore } from '../../ecommerce-store';
-import { ProductCard } from '../../components/produc-card/product-card';
-import { MatIcon } from '@angular/material/icon';
-import { MatIconButton, MatAnchor } from '@angular/material/button';
+import { Component, computed, effect, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { MatButton, MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { EcommerceStore } from '../../ecommerce-store';
+import { ProductCard } from '../../components/product-card/product-card';
+import { PageHeader } from '../../components/page-header/page-header';
+import { EmptyState } from '../../components/empty-state/empty-state';
 
 @Component({
   selector: 'app-my-wishlist',
-  imports: [BackButton, ProductCard, MatIcon, MatIconButton, MatAnchor, RouterLink],
+  imports: [ProductCard, PageHeader, EmptyState, MatIcon, MatButton, MatIconButton, RouterLink],
   template: `
-    <div class="mx-auto max-w-[1200px] px-4 py-4 sm:py-6">
-      <app-back-button class="mb-6" label="Continue Shopping" navigateTo="/products/all">
-        Continue Shopping</app-back-button
-      >
+    <div class="mx-auto max-w-[1200px] px-4 py-6">
+      <app-page-header title="Wishlist" [subtitle]="subtitle()" />
 
       @if (store.wishlistCount() > 0) {
-        <div class="mb-6 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-          <h2 class="text-2xl font-bold">My Wishlist</h2>
-          <span class="block text-gray-600"
-            >You have {{ store.wishlistCount() }} items in your wishlist.</span
-          >
+        <div class="mb-6 flex flex-wrap gap-3">
+          <button matButton="filled" (click)="store.addWishlistToCart()">
+            <mat-icon>add_shopping_cart</mat-icon>
+            Add available items to cart
+          </button>
+          <button matButton="outlined" class="danger" (click)="store.clearWishlist()">Clear wishlist</button>
         </div>
         <div class="responsive-grid">
-          @for (product of store.whistlistItem(); track product.id) {
-            <app-product-card
-              [product]="product"
-              (toggleWishlist)="store.removeFromWishlist(product)"
-            >
+          @for (product of store.wishlistItems(); track product.id) {
+            <app-product-card [product]="product">
               <button
-                class=" !absolute top-3 right-3 z-10 !bg-white border-0 shadow-md flex items-center justify-center
-                cursor-pointer transition-all duration-200 hover:scale-110 hover:shadow-lg"
+                cardAction
                 matIconButton
+                class="!bg-night/80 backdrop-blur"
+                [attr.aria-label]="'Remove ' + product.name + ' from wishlist'"
                 (click)="store.removeFromWishlist(product)"
               >
-                <mat-icon>delete</mat-icon>
+                <mat-icon>delete_outline</mat-icon>
               </button>
             </app-product-card>
           }
         </div>
-        <div class="mt-8 flex justify-center">
-          <button
-            matButton="outlined"
-            class="danger cursor-pointer"
-            (click)="store.clearWishlist()"
-          >
-            Clear Wishlist
-          </button>
-        </div>
       } @else {
-        <div class="py-16 text-center sm:py-20">
-          <mat-icon class="text-gray-300 mb-4" >favorite</mat-icon>
-          <h2 class="mb-4 text-xl font-bold sm:text-2xl">Your wishlist is empty</h2>
-          <p class="text-gray-600 mb-6">Browse products and add them to your wishlist.</p>
-          <a matButton routerLink="/products/all">Start Shopping</a>
-        </div>
+        <app-empty-state
+          icon="favorite_border"
+          title="Your wishlist is empty"
+          message="Tap the heart on any product to save it here for later."
+        >
+          <a matButton="filled" routerLink="/products/all">Browse all gear</a>
+        </app-empty-state>
       }
     </div>
   `,
-  styles: ``,
 })
 export default class MyWishlist {
   store = inject(EcommerceStore);
+  subtitle = computed(() => {
+    const count = this.store.wishlistCount();
+    return count ? `${count} saved ${count === 1 ? 'item' : 'items'}` : undefined;
+  });
 
   constructor() {
     effect(() => {
-      this.store.wishlistCount();
-      this.store.setWishlistSeoTags();
+      const count = this.store.wishlistCount();
+      this.store.setPageSeoTags(
+        'Wishlist',
+        count ? `You have ${count} saved items.` : 'Save products to your wishlist for later.',
+      );
     });
   }
 }

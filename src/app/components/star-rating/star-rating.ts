@@ -5,31 +5,38 @@ import { MatIcon } from '@angular/material/icon';
   selector: 'app-star-rating',
   imports: [MatIcon],
   template: `
-    <div class="flex items-center">
-      <div class="flex items-center mr-2">
-        @for (star of starArray(); track $index) {
-          <mat-icon
-            class="!text-lg"
-            [inline]="true"
-            [class]="star ? '!text-yellow-400' : '!text-gray-300'"
-          >
-            star
-          </mat-icon>
+    <div class="flex items-center gap-2">
+      <span class="flex items-center text-token" role="img" [attr.aria-label]="label()">
+        @for (star of stars(); track $index) {
+          <mat-icon class="star" [class.empty]="star === 'star_border'" aria-hidden="true">{{ star }}</mat-icon>
         }
-      </div>
-      <span class="text-sm text-gray-500">
-        <ng-content></ng-content>
       </span>
+      <span class="text-sm text-muted"><ng-content /></span>
     </div>
   `,
-  styles: ``,
+  styles: `
+    .star {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+    .star.empty {
+      color: var(--color-bezel);
+    }
+  `,
 })
 export class StarRating {
   rating = input.required<number>();
-  starArray = computed(() => {
-    const fullStars = Math.floor(this.rating());
-    return Array(5)
-      .fill(false)
-      .map((_, index) => index < fullStars);
+
+  /** Rounded to the nearest half star, so 4.3 shows 4½ and 4.8 shows 5. */
+  stars = computed(() => {
+    const halves = Math.round(this.rating() * 2);
+    return Array.from({ length: 5 }, (_, i) => {
+      if (halves >= (i + 1) * 2) return 'star';
+      if (halves === i * 2 + 1) return 'star_half';
+      return 'star_border';
+    });
   });
+
+  label = computed(() => `Rated ${this.rating().toFixed(1)} out of 5`);
 }

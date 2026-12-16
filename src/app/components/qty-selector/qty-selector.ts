@@ -6,45 +6,49 @@ import { MatIcon } from '@angular/material/icon';
   selector: 'app-qty-selector',
   imports: [MatIconButton, MatIcon],
   template: `
-    <div class="flex items-center gap-3">
-      <div class="inline-flex items-center ">
-        <button
-          matIconButton
-          [disabled]="quantity() === 1"
-          (click)="updateQuantity(quantity() - 1)"
-        >
-          <mat-icon>remove</mat-icon>
-        </button>
-        <input
-          type="number"
-          min="1"
-          class="w-16 rounded border border-gray-300 px-2 py-1 text-center"
-          [value]="quantity()"
-          (change)="onQuantityChange($any($event.target).value)"
-        />
-        <button matIconButton (click)="updateQuantity(quantity() + 1)">
-          <mat-icon>add</mat-icon>
-        </button>
-      </div>
+    <div class="inline-flex items-center rounded border border-bezel" role="group" [attr.aria-label]="label()">
+      <button
+        matIconButton
+        class="small"
+        aria-label="Decrease quantity"
+        [disabled]="quantity() <= 1"
+        (click)="update(quantity() - 1)"
+      >
+        <mat-icon>remove</mat-icon>
+      </button>
+      <input
+        type="number"
+        min="1"
+        max="99"
+        inputmode="numeric"
+        aria-label="Quantity"
+        class="w-12 bg-transparent text-center font-semibold [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+        [value]="quantity()"
+        (change)="onInput($any($event.target).value)"
+      />
+      <button
+        matIconButton
+        class="small"
+        aria-label="Increase quantity"
+        [disabled]="quantity() >= 99"
+        (click)="update(quantity() + 1)"
+      >
+        <mat-icon>add</mat-icon>
+      </button>
     </div>
   `,
-  styles: ``,
 })
 export class QtySelector {
-  quantity = input(0);
+  quantity = input(1);
+  label = input('Quantity');
   qtyUpdate = output<number>();
 
-  updateQuantity(quantity: number) {
-    this.qtyUpdate.emit(Math.max(1, Math.floor(quantity)));
+  update(quantity: number) {
+    this.qtyUpdate.emit(Math.min(99, Math.max(1, Math.floor(quantity))));
   }
 
-  onQuantityChange(rawValue: string) {
+  onInput(rawValue: string) {
     const parsed = Number(rawValue);
-
-    if (!Number.isFinite(parsed)) {
-      return;
-    }
-
-    this.updateQuantity(parsed);
+    if (Number.isFinite(parsed)) this.update(parsed);
   }
 }

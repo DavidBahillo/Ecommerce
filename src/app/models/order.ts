@@ -1,9 +1,20 @@
-import { CartItem } from "./cart";
+import { CartItem, OrderTotals } from './cart';
 
-export type Order = {
+export type ShippingAddress = {
+  firstName: string;
+  lastName: string;
+  address: string;
+  city: string;
+  state: string;
+  zipCode: string;
+};
+
+export type Order = OrderTotals & {
   id: string;
   userId: string;
-  total: number;
-  items:CartItem[];
+  userEmail: string;
+  items: CartItem[];
+  shippingAddress: ShippingAddress;
+  placedAt: string;
   paymentStatus: 'success' | 'pending' | 'failed';
-}
+};

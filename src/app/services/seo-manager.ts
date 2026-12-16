@@ -13,9 +13,8 @@ export class SeoManager {
   request = inject(REQUEST, { optional: true });
   document = inject(DOCUMENT);
 
-  private readonly siteName = 'The Big Store';
-  private readonly defaultImagene =
-    'https://www.davidbahillo.es/wp-content/uploads/2025/07/logo4.png';
+  private readonly siteName = 'Side Quest Supply';
+  private readonly defaultImagePath = '/og-image.png';
 
   updateSeoData(seoData: SeoData) {
     this.title.setTitle(`${seoData.title} | ${this.siteName}`);
@@ -40,15 +39,21 @@ export class SeoManager {
       this.document.head.appendChild(canonicalLink);
     }
     canonicalLink.setAttribute('href', fullUrl);
-    const imageUrl = seoData.image || this.defaultImagene;
+    const imageUrl = seoData.image || `${origin}${this.defaultImagePath}`;
     this.meta.updateTag({ property: 'og:type', content: seoData.type || 'website' });
     this.meta.updateTag({ property: 'og:site_name', content: this.siteName });
     this.meta.updateTag({ property: 'og:title', content: seoData.title });
     this.meta.updateTag({ property: 'og:description', content: seoData.description });
     this.meta.updateTag({ property: 'og:url', content: fullUrl });
     this.meta.updateTag({ property: 'og:image', content: imageUrl });
-    this.meta.updateTag({ property: 'og:image:width', content: '1200' });
-    this.meta.updateTag({ property: 'og:image:height', content: '630' });
+    if (!seoData.image) {
+      this.meta.updateTag({ property: 'og:image:width', content: '1200' });
+      this.meta.updateTag({ property: 'og:image:height', content: '630' });
+    } else {
+      this.meta.removeTag("property='og:image:width'");
+      this.meta.removeTag("property='og:image:height'");
+    }
+    this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     this.meta.updateTag({ property: 'og:locale', content: 'en_US' });
   }
 }

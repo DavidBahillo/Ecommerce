@@ -1,57 +1,167 @@
-// Include theming for Angular Material with `mat.theme()`.
-// This Sass mixin will define CSS variables that are used for styling Angular Material
-// components according to the Material 3 design spec.
-// Learn more about theming and how to use it for your application's
-// custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
 @use 'tailwindcss';
-/* Importing @ngxpert/hot-toast SCSS file. */
 @use '@ngxpert/hot-toast/styles';
 
+/* ------------------------------------------------------------------ tokens
+   Side Quest Supply — "arcade cabinet" palette. Every color in the app comes
+   from these variables (Tailwind utilities + Angular Material system tokens).
+
+   Built as fixed shade scales (Refactoring UI, "Building your color palette"):
+   every shade is chosen up front, never computed with lighten()/darken().
+   - 50 is the lightest shade, 950 the darkest.
+   - In each hue, 400 is the original bright arcade color.
+   - In gray, the 950–700 shades are the cabinet surfaces and 300–50 are text.
+   Contrast on gray-950 / gray-900 (WCAG AA needs 4.5:1 for body text):
+     gray-50 15.6 / 13.9 · gray-300 7.6 / 6.8 · gray-400 5.2 / 4.6 (not on gray-800)
+     gray-500 3.4 (borders and decoration only) · magenta-400 6.0 / 5.3
+     cyan-400 11.8 · yellow-400 12.7 · green-400 11.7 · red-400 6.6
+   `static` emits every shade as a CSS variable, used or not, so component styles
+   and the Material overrides below can rely on var(--color-*-NNN). */
+@theme static {
+  /* Drop Tailwind's default palette: only the colors below exist.
+     (Interpolated because Sass cannot parse a bare `--color-*` property.) */
+  #{'--color-*'}: initial;
+
+  /* Blue-violet gray: cabinet surfaces (dark end) and text (light end). */
+  --color-gray-50: #eeeafe;
+  --color-gray-100: #dcd7f5;
+  --color-gray-200: #c4bee6;
+  --color-gray-300: #a9a2cf;
+  --color-gray-400: #8a82b8;
+  --color-gray-500: #6c639c;
+  --color-gray-600: #514880;
+  --color-gray-700: #3a3166;
+  --color-gray-800: #2a2150;
+  --color-gray-900: #211a40;
+  --color-gray-950: #15112b;
+
+  /* Primary: coin magenta. */
+  --color-magenta-50: #fff0f6;
+  --color-magenta-100: #ffdbea;
+  --color-magenta-200: #ffb5d4;
+  --color-magenta-300: #ff86ba;
+  --color-magenta-400: #ff4f9a;
+  --color-magenta-500: #e23a83;
+  --color-magenta-600: #bd2a6b;
+  --color-magenta-700: #961f55;
+  --color-magenta-800: #6e1740;
+  --color-magenta-900: #4a102c;
+  --color-magenta-950: #2e0a1c;
+
+  /* Secondary: CRT cyan (links, focus). */
+  --color-cyan-50: #ecfdfd;
+  --color-cyan-100: #cbf8f9;
+  --color-cyan-200: #a0f2f4;
+  --color-cyan-300: #76ebef;
+  --color-cyan-400: #4fe3e8;
+  --color-cyan-500: #2cc6cc;
+  --color-cyan-600: #1f9ea4;
+  --color-cyan-700: #1a7a80;
+  --color-cyan-800: #165a5f;
+  --color-cyan-900: #103d41;
+  --color-cyan-950: #0a2729;
+
+  /* Accent: token yellow (ratings, warnings). */
+  --color-yellow-50: #fffaeb;
+  --color-yellow-100: #fff1c4;
+  --color-yellow-200: #ffe796;
+  --color-yellow-300: #ffdc6a;
+  --color-yellow-400: #ffd23f;
+  --color-yellow-500: #f0b91a;
+  --color-yellow-600: #c99510;
+  --color-yellow-700: #9c710e;
+  --color-yellow-800: #70510d;
+  --color-yellow-900: #4a360b;
+  --color-yellow-950: #2e2207;
+
+  /* State: success green. */
+  --color-green-50: #edfcf5;
+  --color-green-100: #cff8e5;
+  --color-green-200: #a6f1cf;
+  --color-green-300: #82ecbc;
+  --color-green-400: #5ee6a8;
+  --color-green-500: #34cc88;
+  --color-green-600: #24a56c;
+  --color-green-700: #1d8056;
+  --color-green-800: #175d40;
+  --color-green-900: #103f2c;
+  --color-green-950: #0a281c;
+
+  /* State: danger red. */
+  --color-red-50: #fff1f1;
+  --color-red-100: #ffdcdc;
+  --color-red-200: #ffbaba;
+  --color-red-300: #ff9393;
+  --color-red-400: #ff6b6b;
+  --color-red-500: #f04646;
+  --color-red-600: #cc2f2f;
+  --color-red-700: #a12424;
+  --color-red-800: #761c1c;
+  --color-red-900: #4f1414;
+  --color-red-950: #310c0c;
+
+  /* Semantic aliases used across the templates. Each one names its role and
+     points at exactly one shade, so a role is restyled here, in one place. */
+  --color-night: var(--color-gray-950); /* page background */
+  --color-panel: var(--color-gray-900); /* cards, inputs */
+  --color-panel-raised: var(--color-gray-800); /* menus, toasts, active rows */
+  --color-bezel: var(--color-gray-700); /* borders, dividers */
+  --color-ink: var(--color-gray-50); /* body text */
+  --color-muted: var(--color-gray-300); /* secondary text */
+  --color-magenta: var(--color-magenta-400);
+  --color-cyan: var(--color-cyan-400);
+  --color-token: var(--color-yellow-400);
+  --color-success: var(--color-green-400);
+  --color-danger: var(--color-red-400);
+
+  --font-display: 'Chakra Petch', 'Figtree', sans-serif;
+  --font-sans: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
 html {
+  color-scheme: dark;
+
   @include mat.theme(
     (
       color: (
-        primary: mat.$violet-palette,
-        tertiary: mat.$blue-palette,
+        theme-type: dark,
+        primary: mat.$magenta-palette,
       ),
       typography: (
-        plain-family: 'Poppins',
-        brand-family: 'Poppins',
-        bold-weight: 600,
-        medium-weight: 500,
+        plain-family: 'Figtree',
+        brand-family: 'Chakra Petch',
+        bold-weight: 700,
+        medium-weight: 600,
         regular-weight: 400,
       ),
-      density: 0,
     )
   );
-}
 
-body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
-  color-scheme: light;
-
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
-
-  // Reset the user agent margin.
-  margin: 0;
-
-  @include mat.dialog-overrides(
+  // Pin the system colors that the Material components used here actually read
+  // (button, icon button, form field, select/option, radio, menu, dialog, badge,
+  // expansion, divider, sidenav, list) to shades of the palette. The rest of
+  // what mat.theme() emits (typography, shape, elevation, state layers) is used as is.
+  @include mat.theme-overrides(
     (
-      container-shape: 6px,
+      primary: var(--color-magenta-400),
+      on-primary: var(--color-gray-950),
+      secondary-container: var(--color-gray-700), // selected select option
+      on-secondary-container: var(--color-gray-50),
+      background: var(--color-gray-950),
+      on-background: var(--color-gray-50),
+      surface: var(--color-gray-950),
+      on-surface: var(--color-gray-50),
+      on-surface-variant: var(--color-gray-300),
+      surface-variant: var(--color-gray-800),
+      surface-container: var(--color-gray-900), // select panel
+      outline: var(--color-gray-700),
+      outline-variant: var(--color-gray-700),
+      error: var(--color-red-400),
+      on-error: var(--color-gray-950),
+      on-error-container: var(--color-red-200), // form field error, on hover
     )
   );
-
-  --mat-sys-body-large-size: 0.875rem;
 }
-/* You can add global styles to this file, and also import other style files */
 
 html,
 body {
@@ -60,38 +170,127 @@ body {
 
 body {
   margin: 0;
-  font-family:
-    'Poppins',
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
+  background-color: var(--color-night);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+
+  @include mat.dialog-overrides(
+    (
+      container-shape: 4px,
+      container-color: var(--color-panel),
+    )
+  );
+  @include mat.menu-overrides(
+    (
+      container-color: var(--color-panel-raised),
+      container-shape: 4px,
+    )
+  );
+  @include mat.badge-overrides(
+    (
+      background-color: var(--color-cyan),
+      text-color: var(--color-night),
+    )
+  );
 }
 
-.elevated {
-  box-shadow: var(--mat-sys-level2);
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
-button[matButton] {
+/* -------------------------------------------------------------- focus + motion */
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* -------------------------------------------------------------- interaction states
+   One hover language for the whole store, every change animated with transition-colors:
+   - Navigation text (muted): header nav, footer, side lists, tabs → text-ink on hover.
+     The current page is text-ink too, plus a marker (magenta underline or bg-panel-raised).
+   - Rows and pills with no border (side lists, tabs, account button) → .state-layer,
+     the same translucent hover layer as Material's icon buttons and menu items.
+   - Links inside content (cyan, or ink titles) → hover:underline.
+   - Bordered cards and image tiles → border turns cyan (hover:border-cyan, bg-cyan frame).
+     Chips also turn their text cyan.
+   - Text inputs → border gray-500 on hover, cyan on focus. */
+@layer base {
+  a {
+    text-underline-offset: 0.2em;
+  }
+}
+
+@layer components {
+  /* In a layer, so an active row's bg-panel-raised utility still wins over the hover layer.
+     Pair it with hover:text-ink in the template. */
+  .state-layer {
+    transition-property: color, background-color;
+    transition-duration: 150ms;
+  }
+  .state-layer:hover {
+    background-color: color-mix(
+      in srgb,
+      var(--mat-sys-on-surface-variant) calc(var(--mat-sys-hover-state-layer-opacity) * 100%),
+      transparent
+    );
+  }
+}
+
+/* -------------------------------------------------------------- cartridge shape
+   The one signature element: a notched top-right corner, like a game cartridge.
+   Used on product cards and the product image frame. */
+.cartridge {
+  --notch: 22px;
+  clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%);
+}
+
+/* -------------------------------------------------------------- buttons */
+button[matButton],
+a[matButton] {
   @include mat.button-overrides(
     (
-      filled-container-shape: 6px,
-      outlined-container-shape: 6px,
-      text-container-shape: 6px,
-      protected-container-shape: 6px,
-      tonal-container-shape: 6px,
-      filled-horizontal-padding: 12px,
-      outlined-horizontal-padding: 12px,
+      filled-container-shape: 4px,
+      outlined-container-shape: 4px,
+      text-container-shape: 4px,
+      protected-container-shape: 4px,
+      tonal-container-shape: 4px,
+      filled-horizontal-padding: 16px,
+      outlined-horizontal-padding: 16px,
       text-horizontal-padding: 12px,
-      protected-horizontal-padding: 12px,
-      tonal-horizontal-padding: 12px,
-      filled-icon-spacing: 0px,
-      filled-icon-offset: 1px,
-      filled-container-height: 36px,
-      outlined-container-height: 36px,
-      text-container-height: 36px,
-      protected-container-height: 36px,
-      tonal-container-height: 36px,
+      filled-container-height: 40px,
+      outlined-container-height: 40px,
+      text-container-height: 40px,
+      filled-label-text-weight: 700,
+      outlined-label-text-weight: 600,
+      outlined-outline-color: var(--color-bezel),
+      outlined-label-text-color: var(--color-ink),
+      text-label-text-color: var(--color-cyan),
+      filled-disabled-container-color: var(--color-bezel),
+      filled-disabled-label-text-color: var(--color-muted),
     )
   );
 }
@@ -99,17 +298,19 @@ button[matButton] {
 button[matButton='outlined'].danger {
   @include mat.button-overrides(
     (
-      outlined-label-text-color: var(--mat-sys-error),
-      outlined-outline-color: var(--mat-sys-error),
-      outlined-state-layer-color: var(--mat-sys-error),
+      outlined-label-text-color: var(--color-danger),
+      outlined-outline-color: var(--color-danger),
+      outlined-state-layer-color: var(--color-danger),
     )
   );
 }
 
-button[matIconButton] {
+button[matIconButton],
+a[matIconButton] {
   @include mat.icon-button-overrides(
     (
-      container-shape: 6px,
+      container-shape: 4px,
+      icon-color: var(--color-ink),
     )
   );
 }
@@ -117,8 +318,8 @@ button[matIconButton] {
 button[matIconButton].danger {
   @include mat.icon-button-overrides(
     (
-      icon-color: var(--mat-sys-error),
-      state-layer-color: var(--mat-sys-error),
+      icon-color: var(--color-danger),
+      state-layer-color: var(--color-danger),
     )
   );
 }
@@ -126,9 +327,9 @@ button[matIconButton].danger {
 button[matIconButton].small {
   @include mat.icon-button-overrides(
     (
-      icon-size: 24px,
-      touch-target-size: 28px,
-      state-layer-size: 28px,
+      icon-size: 20px,
+      touch-target-size: 36px,
+      state-layer-size: 36px,
     )
   );
 }
@@ -139,64 +340,107 @@ mat-icon.small {
   height: 20px;
 }
 
-.danger {
-  color: var(--mat-sys-error);
-}
-
+/* -------------------------------------------------------------- forms */
 mat-form-field {
   @include mat.theme(
     (
-      density: -4,
+      density: -3,
+    )
+  );
+  @include mat.form-field-overrides(
+    (
+      outlined-container-shape: 4px,
+      outlined-outline-color: var(--color-bezel),
+      // A step between the border (gray-700) and the text (gray-300).
+      outlined-hover-outline-color: var(--color-gray-500),
+      outlined-focus-outline-color: var(--color-cyan),
+      outlined-input-text-color: var(--color-ink),
+      outlined-input-text-placeholder-color: var(--color-muted),
+      outlined-label-text-color: var(--color-muted),
     )
   );
 
   width: 100%;
 }
 
-mat-sidenav {
-  @include mat.sidenav-overrides(
-    (
-      container-width: 250px,
-      container-shape: 0px,
-      container-background-color: white,
-      container-divider-color: var(--mat-sys-outline-variant),
-    )
-  );
-
-  @include mat.list-overrides(
-    (
-      active-indicator-color: var(--mat-sys-primary),
-      active-indicator-shape: 6px,
-      list-item-one-line-container-height: 40px,
-
-    )
-  );
-}
-
-// Style to fix the weird border with angular material + tailwindcss
+// Material + Tailwind preflight both style the notch border.
 .mdc-notched-outline__notch {
   border-right: none !important;
 }
 
-//Responsive grid
+/* -------------------------------------------------------------- sidenav */
+mat-sidenav-container {
+  @include mat.sidenav-overrides(
+    (
+      container-shape: 0px,
+      container-background-color: var(--color-night),
+      container-divider-color: var(--color-bezel),
+      content-background-color: var(--color-night),
+    )
+  );
+}
+
+mat-sidenav {
+  @include mat.list-overrides(
+    (
+      active-indicator-color: var(--color-panel-raised),
+      active-indicator-shape: 4px,
+      list-item-one-line-container-height: 44px,
+      list-item-label-text-color: var(--color-muted),
+      list-item-hover-label-text-color: var(--color-ink),
+    )
+  );
+}
+
+/* -------------------------------------------------------------- toasts */
+.hot-toast-bar-base {
+  background: var(--color-panel-raised) !important;
+  color: var(--color-ink) !important;
+  border: 1px solid var(--color-bezel);
+  border-radius: 4px !important;
+  font-family: var(--font-sans);
+}
+
+/* -------------------------------------------------------------- grid */
 .responsive-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 1.25rem;
 }
 
-@media (min-width: 1024px) {
-  .responsive-grid {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.25rem;
+/* -------------------------------------------------------------- header menus */
+.mat-mdc-menu-panel.shop-menu {
+  max-width: none;
+  border: 1px solid var(--color-bezel);
+}
+.mat-mdc-menu-panel.account-menu {
+  min-width: 240px;
+  border: 1px solid var(--color-bezel);
+}
+
+/* Mobile navigation drawer: a dialog pinned to the left edge. */
+.nav-drawer .mat-mdc-dialog-surface {
+  border-radius: 0 !important;
+  border-right: 1px solid var(--color-bezel);
+}
+.nav-drawer.cdk-overlay-pane {
+  animation: drawer-in 200ms ease-out;
+}
+@keyframes drawer-in {
+  from {
+    transform: translateX(-100%);
   }
 }
 
-@media (max-width: 639px) {
-  .responsive-grid {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-  }
+.cdk-overlay-dark-backdrop {
+  background: color-mix(in srgb, var(--color-gray-950) 80%, transparent);
 }
 
-
+/* Icon buttons rendered as links (<a matIconButton>) are block-level by default, which drops the
+   icon a few pixels below the row's centre. Centre the icon like the <button> version. */
+.mat-mdc-icon-button {
+  /* !important still loses to Tailwind's layered !hidden utilities, so responsive hiding keeps working. */
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}

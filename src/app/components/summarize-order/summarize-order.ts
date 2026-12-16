@@ -1,45 +1,48 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
 import { ViewPanel } from '../../directives/view-panel';
-import { EcommerceStore } from '../../ecommerce-store';
+import { FREE_SHIPPING_THRESHOLD, OrderTotals, TAX_RATE } from '../../models/cart';
 
-
+/** Order totals panel. Receives the totals computed by the store so every page shows the same numbers. */
 @Component({
   selector: 'app-summarize-order',
-  imports: [ViewPanel],
+  imports: [ViewPanel, CurrencyPipe],
   template: `
-    <div appViewPanel>
-      <h2 class="mb-4 text-xl font-bold sm:text-2xl">Order Summary</h2>
-      <div class="space-y-2  pb-4">
-        <ng-content select="[checkoutItem]"></ng-content>
-      </div>
-      <div class="space-y-3 border-t pt-4 text-base sm:text-lg">
-        <div class="flex items-start justify-between gap-3">
-          <span class="min-w-0 flex-1">Subtotal</span>
-          <span class="shrink-0">\${{ subtotal() }}</span>
+    <section appViewPanel aria-labelledby="summary-title">
+      <h2 id="summary-title" class="mb-4 text-2xl font-bold">Order summary</h2>
+      <ng-content select="[summaryItems]" />
+      <dl class="flex flex-col gap-2">
+        <div class="flex justify-between gap-3">
+          <dt class="text-muted">Subtotal</dt>
+          <dd class="tabular-nums">{{ totals().subtotal | currency }}</dd>
         </div>
-        <div class="flex items-start justify-between gap-3">
-          <span class="min-w-0 flex-1">Tax</span>
-          <span class="shrink-0">\${{ tax() }}</span>
+        <div class="flex justify-between gap-3">
+          <dt class="text-muted">Shipping</dt>
+          <dd class="tabular-nums">{{ totals().shipping === 0 ? 'Free' : (totals().shipping | currency) }}</dd>
         </div>
-        <div class="flex items-start justify-between gap-3 border-t pt-3 text-lg font-bold">
-          <span class="min-w-0 flex-1">Total</span>
-          <span class="shrink-0">\${{ total() }}</span>
+        <div class="flex justify-between gap-3">
+          <dt class="text-muted">Estimated tax ({{ taxPercent }}%)</dt>
+          <dd class="tabular-nums">{{ totals().tax | currency }}</dd>
         </div>
-      </div>
-      <ng-content select="[actionButton]"></ng-content>
-    </div>
+        <div class="mt-2 flex justify-between gap-3 border-t border-bezel pt-3 text-lg font-bold">
+          <dt>Total</dt>
+          <dd class="font-display text-2xl tabular-nums">{{ totals().total | currency }}</dd>
+        </div>
+      </dl>
+      @if (amountToFreeShipping() > 0) {
+        <p class="mt-3 text-sm text-cyan">
+          Add {{ amountToFreeShipping() | currency }} more for free shipping.
+        </p>
+      }
+      <ng-content select="[actionButton]" />
+    </section>
   `,
-  styles: ``,
 })
 export class SummarizeOrder {
-  store = inject(EcommerceStore);
-  subtotal = computed(
-    () =>
-      Math.round(
-        this.store.cartItems().reduce((acc, item) => acc + item.product.price * item.quantity, 0) *
-          100,
-      ) / 100,
-  );
-  tax = computed(() => Math.round(0.23 * this.subtotal() * 100) / 100);
-  total = computed(() => (this.subtotal() + this.tax()).toFixed(2));
+  totals = input.required<OrderTotals>();
+  readonly taxPercent = TAX_RATE * 100;
+  amountToFreeShipping = computed(() => {
+    const subtotal = this.totals().subtotal;
+    return subtotal > 0 && subtotal < FREE_SHIPPING_THRESHOLD ? FREE_SHIPPING_THRESHOLD - subtotal : 0;
+  });
 }

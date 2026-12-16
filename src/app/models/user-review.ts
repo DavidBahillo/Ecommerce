@@ -2,9 +2,9 @@ export type UserReview = {
   id: number;
   productId: number;
   userName: string;
-  userImageUrl: string;
   rating: number;
   title: string;
   comment: string;
-  reviewDate: Date;
+  /** ISO date (YYYY-MM-DD or full ISO string), safe to persist as JSON. */
+  reviewDate: string;
 };

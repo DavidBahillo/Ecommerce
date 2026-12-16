@@ -1,133 +1,137 @@
-import { BreakpointObserver } from '@angular/cdk/layout';
-import { TitleCasePipe } from '@angular/common';
-import { Component, effect, inject, input, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { MatIconButton } from '@angular/material/button';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { RouterLink } from '@angular/router';
+import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
+import { MatSidenav, MatSidenavContainer, MatSidenavContent } from '@angular/material/sidenav';
 import { map } from 'rxjs';
 
-import { ProductCard } from '../../components/produc-card/product-card';
-import { MatSidenavContainer, MatSidenavContent, MatSidenav } from '@angular/material/sidenav';
-import { MatNavList, MatListItem, MatListItemTitle } from '@angular/material/list';
-import { RouterLink } from '@angular/router';
 import { EcommerceStore } from '../../ecommerce-store';
-import { ToggleWhishlistButton } from '../../components/toggle-whishlist-button/toggle-whishlist-button';
+import { productsForSection, SHOP_SECTIONS } from '../../models/products';
+import { CATEGORY_LINKS, COLLECTION_LINKS, NavLink } from '../../layout/navigation';
+import { ProductCard } from '../../components/product-card/product-card';
+import { WishlistButton } from '../../components/wishlist-button/wishlist-button';
 
 @Component({
   selector: 'app-products-grid',
   imports: [
     ProductCard,
+    WishlistButton,
     MatSidenavContainer,
     MatSidenavContent,
     MatSidenav,
-    MatNavList,
-    MatListItem,
-    MatListItemTitle,
-    TitleCasePipe,
-    RouterLink,
+    MatButton,
     MatIcon,
-    MatIconButton,
-    ToggleWhishlistButton,
+    RouterLink,
   ],
   template: `
-    <mat-sidenav-container class="min-h-[calc(100vh-88px)] bg-gray-100">
+    <mat-sidenav-container class="min-h-[calc(100dvh-64px)]">
       <mat-sidenav
         [mode]="isMobile() ? 'over' : 'side'"
         [opened]="!isMobile() || drawerOpen()"
         (openedChange)="drawerOpen.set($event)"
-        class="w-[85vw] max-w-64 bg-white px-4 py-5 sm:p-6"
+        class="!w-64 px-3 py-6"
       >
-        <div class="mb-4">
-          <h2 class="text-lg text-gray-900 font-semibold mb-2">Categories</h2>
-          <mat-nav-list>
-            @for (cat of categories(); track cat) {
-              <mat-list-item
-                class="my-2"
-                [activated]="cat === category()"
-                [routerLink]="['/products', cat]"
-                (click)="onCategorySelect()"
-              >
-                <span
-                  matListItemTitle
-                  class="font-medium"
-                  [class]="cat === category() ? '!text-white' : null"
-                  >{{ cat | titlecase }}</span
+        @for (group of navGroups(); track group.title) {
+          <h2 class="mb-2 mt-5 px-3 font-sans text-xs font-semibold text-muted first:mt-0">{{ group.title }}</h2>
+          <ul class="flex flex-col gap-0.5">
+            @for (item of group.links; track item.slug) {
+              <li>
+                <a
+                  [routerLink]="item.link"
+                  [attr.aria-current]="item.slug === category() ? 'page' : null"
+                  (click)="onCategorySelect()"
+                  class="state-layer flex h-10 items-center gap-3 rounded px-3 text-[0.9375rem]"
+                  [class]="
+                    item.slug === category()
+                      ? 'bg-panel-raised font-semibold text-ink'
+                      : 'text-muted hover:text-ink'
+                  "
                 >
-              </mat-list-item>
+                  <mat-icon class="small" [class.text-cyan]="item.slug === category()" aria-hidden="true">{{
+                    item.icon
+                  }}</mat-icon>
+                  <span class="flex-1">{{ item.label }}</span>
+                  <span class="text-xs tabular-nums text-muted">{{ item.count }}</span>
+                </a>
+              </li>
             }
-          </mat-nav-list>
-        </div>
+          </ul>
+        }
       </mat-sidenav>
-      <mat-sidenav-content class="bg-gray-100 px-3 py-4 sm:p-6 h-full">
-        <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
+
+      <mat-sidenav-content class="px-4 py-6 sm:px-8">
+        <div class="mb-8 max-w-[1200px]">
           @if (isMobile()) {
-            <button
-              matIconButton
-              class="bg-white elevated shrink-0 self-start"
-              aria-label="Open categories"
-              (click)="toggleCategories()"
-            >
-              <mat-icon>menu</mat-icon>
+            <button matButton="outlined" class="mb-4" (click)="drawerOpen.set(true)">
+              <mat-icon>tune</mat-icon>
+              Categories
             </button>
           }
-
-          <div class="min-w-0">
-            <h1 class="text-xl sm:text-2xl font-bold text-gray-900 mb-1 break-words">
-              {{ category() | titlecase }}
-            </h1>
-            <p class="text-sm sm:text-base text-gray-700">
-              {{ store.filteredProducts().length }} products found.
-            </p>
-          </div>
+          <h1 class="text-4xl font-bold sm:text-5xl">{{ title() }}</h1>
+          <p class="mt-2 max-w-xl text-muted">
+            {{ intro() }}
+            <span class="text-ink">{{ products().length }} products.</span>
+          </p>
         </div>
 
-        <div class="responsive-grid">
-          @for (product of store.filteredProducts(); track product.id) {
-            <app-product-card [product]="product">
-              <app-toggle-whishlist-button
-                [product]="product"
-                class="!absolute z-10 top-3 right-3 w-10 h-10 rounded-full"
-                [style.viewTransitionName]="'wishlist-button-' + product.id"
-              ></app-toggle-whishlist-button>
+        <div class="responsive-grid max-w-[1200px]">
+          @for (product of products(); track category() + '-' + product.id) {
+            <app-product-card [product]="product" [priority]="priorityIds().has(product.id)">
+              <app-wishlist-button cardAction [product]="product" />
             </app-product-card>
           }
         </div>
       </mat-sidenav-content>
     </mat-sidenav-container>
   `,
-  styles: ``,
 })
 export default class ProductsGrid {
   category = input<string>('all');
   store = inject(EcommerceStore);
-  categories = signal<string[]>(['all', 'hardware', 'peripherals', 'apparel', 'collectibles']);
+  /** Derived from the route input (not the store) so the cards and the heading always change together. */
+  products = computed(() => productsForSection(this.store.products(), this.category()));
+  /** First row loads eagerly. Based on the data, not $index, which changes while @for moves new rows. */
+  priorityIds = computed(() => new Set(this.products().slice(0, 3).map((p) => p.id)));
+
+  navGroups = computed(() => {
+    const withCount = (links: NavLink[]) =>
+      links.map((link) => {
+        const slug = link.link.split('/').pop()!;
+        return { ...link, slug, count: productsForSection(this.store.products(), slug).length };
+      });
+    return [
+      { title: 'Shop', links: withCount(COLLECTION_LINKS) },
+      { title: 'Categories', links: withCount(CATEGORY_LINKS) },
+    ];
+  });
+  private section = computed(
+    () => SHOP_SECTIONS.find((s) => s.slug === this.category()) ?? SHOP_SECTIONS[0],
+  );
   drawerOpen = signal(false);
-  breakpointObserver = inject(BreakpointObserver);
+
   readonly isMobile = toSignal(
-    this.breakpointObserver.observe('(max-width: 1023px)').pipe(map((state) => state.matches)),
+    inject(BreakpointObserver)
+      .observe('(max-width: 1023px)')
+      .pipe(map((state) => state.matches)),
     { initialValue: false },
   );
 
+  title = computed(() => this.section().label);
+  intro = computed(() => this.section().intro);
+
   constructor() {
     effect(() => {
-      this.drawerOpen.set(!this.isMobile());
-    });
-
-    effect(() => {
       const category = this.category();
-
-      this.store.setCategory(category);
-      this.store.setProductsListSeoTags(category === 'all' ? undefined : category);
+      untracked(() => {
+        this.store.setCategory(category);
+        this.store.setPageSeoTags(this.section().label, this.section().intro);
+      });
     });
-  }
-
-  toggleCategories() {
-    this.drawerOpen.update((open) => !open);
   }
 
   onCategorySelect() {
-    if (this.isMobile()) {
-      this.drawerOpen.set(false);
-    }
+    if (this.isMobile()) this.drawerOpen.set(false);
   }
 }
