@@ -14,7 +14,7 @@ import { OptionItem } from '../../../models/option-item';
     <form
       [formGroup]="reviewForm"
       (ngSubmit)="saveReview()"
-      class="flex flex-col gap-4 rounded border border-bezel bg-night p-4 sm:p-6"
+      class="flex flex-col gap-4 rounded border border-line bg-page p-4 sm:p-6"
       aria-labelledby="write-review-title"
     >
       <h3 id="write-review-title" class="text-xl font-bold">Write a review</h3>

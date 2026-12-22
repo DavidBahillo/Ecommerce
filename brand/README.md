@@ -10,7 +10,7 @@ Logo files for the Side Quest Supply demo store (`ecommerce.davidbahillo.es`).
 | `png/logo-horizontal@4x.png` | Main logo, transparent PNG (dark backgrounds) |
 | `png/logo-horizontal-light@4x.png` | Main logo, transparent PNG (light backgrounds) |
 | `png/logo-mark-512.png`, `png/logo-mark-1024.png` | Symbol, transparent PNG |
-| `png/app-icon-512.png` | Symbol on the brand background, square |
+| `png/app-icon-512.png` | Symbol on white, square |
 | `png/social-card-1200x630.png` | Social preview / portfolio thumbnail |
 
 The symbol is a game cartridge with a notched corner, carrying a diamond side-quest marker.
@@ -18,15 +18,18 @@ The text in every SVG is outlined, so the files render the same without the font
 
 ## Colors
 
+Light palette based on GAME (game.es). The full shade scales live in `src/styles.scss`.
+
 | Name | Hex | Role |
 |---|---|---|
-| Night cabinet | `#15112B` | Background |
-| Cabinet panel | `#211A40` | Surfaces |
-| Bezel | `#3A3166` | Borders |
-| Coin magenta | `#FF4F9A` | Primary, calls to action |
-| CRT cyan | `#4FE3E8` | Secondary, links, focus |
-| Token yellow | `#FFD23F` | Ratings |
-| Phosphor | `#EEEAFE` | Text |
+| Page | `#F7F7F7` | Page background (gray-50) |
+| Surface | `#FFFFFF` | Cards, header, inputs |
+| Line | `#CACFCD` | Dividers, card borders (gray-200) |
+| Ink | `#1D2727` | Text (gray-900) |
+| Muted | `#4E5756` | Secondary text (gray-700) |
+| Magenta | `#A8007D` | Primary, calls to action, sale prices |
+| Blue | `#0041A8` / `#004ECA` | Secondary labels / links and focus |
+| Yellow | `#E6B400` | Ratings |
 
 ## Type
 

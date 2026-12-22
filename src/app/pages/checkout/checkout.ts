@@ -28,7 +28,7 @@ export type ShippingFormGroup = FormGroup<{ [K in keyof ShippingAddress]: FormCo
             <app-payment-form />
           </div>
           <app-summarize-order class="lg:sticky lg:top-20 lg:col-span-2" [totals]="store.totals()">
-            <ul summaryItems class="mb-4 flex flex-col gap-2 border-b border-bezel pb-4 text-sm">
+            <ul summaryItems class="mb-4 flex flex-col gap-2 border-b border-line pb-4 text-sm">
               @for (item of store.cartItems(); track item.product.id) {
                 <li class="flex justify-between gap-3">
                   <span class="min-w-0">{{ item.product.name }} <span class="text-muted">× {{ item.quantity }}</span></span>

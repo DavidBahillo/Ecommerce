@@ -14,7 +14,7 @@ import { CATEGORY_LINKS, COLLECTION_LINKS, INFO_LINKS } from '../navigation';
   imports: [RouterLink, RouterLinkActive, MatIcon, MatIconButton, MatButton, MatDialogClose, Avatar],
   template: `
     <nav class="flex h-full flex-col" aria-label="Site">
-      <div class="flex h-16 shrink-0 items-center justify-between border-b border-bezel px-4">
+      <div class="flex h-16 shrink-0 items-center justify-between border-b border-line px-4">
         <img src="logo.svg" alt="Side Quest Supply" class="h-9 w-auto" width="257" height="64" />
         <button matIconButton mat-dialog-close aria-label="Close menu">
           <mat-icon>close</mat-icon>
@@ -29,11 +29,11 @@ import { CATEGORY_LINKS, COLLECTION_LINKS, INFO_LINKS } from '../navigation';
               <li>
                 <a
                   [routerLink]="item.link"
-                  routerLinkActive="!bg-panel-raised !text-ink"
+                  routerLinkActive="!bg-primary-soft !text-primary"
                   mat-dialog-close
                   class="state-layer flex h-11 items-center gap-3 rounded px-3 font-semibold text-muted hover:text-ink"
                 >
-                  <mat-icon class="text-cyan" aria-hidden="true">{{ item.icon }}</mat-icon>
+                  <mat-icon aria-hidden="true">{{ item.icon }}</mat-icon>
                   {{ item.label }}
                 </a>
               </li>
@@ -42,13 +42,13 @@ import { CATEGORY_LINKS, COLLECTION_LINKS, INFO_LINKS } from '../navigation';
         }
       </div>
 
-      <div class="shrink-0 border-t border-bezel p-4">
+      <div class="shrink-0 border-t border-line p-4">
         @if (store.user(); as user) {
           <div class="flex items-center gap-3">
             <app-avatar [name]="user.name" [size]="40" />
             <div class="min-w-0 flex-1">
               <p class="truncate font-semibold">{{ user.name }}</p>
-              <a routerLink="/account/orders" mat-dialog-close class="text-sm text-cyan hover:underline">Your orders</a>
+              <a routerLink="/account/orders" mat-dialog-close class="text-sm text-link hover:underline">Your orders</a>
             </div>
             <button matIconButton aria-label="Sign out" (click)="signOut()">
               <mat-icon>logout</mat-icon>

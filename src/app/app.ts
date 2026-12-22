@@ -11,7 +11,7 @@ import { scrollToElement } from './router-scrolling';
     <a
       href="#main"
       (click)="skipToMain($event)"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-cyan focus:px-3 focus:py-2 focus:text-night"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-primary focus:px-3 focus:py-2 focus:text-white"
       >Skip to content</a
     >
     <app-header />

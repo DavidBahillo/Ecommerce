@@ -34,19 +34,36 @@ Demo: [ecommerce.davidbahillo.es](https://ecommerce.davidbahillo.es)
 - Checkout con formulario de envío validado y pedido simulado.
 - Acceso simulado en un único diálogo con pestañas "Sign in" / "Create account" (cargado bajo demanda), con cuenta demo.
 - SEO dinámico (`SeoManager`): título, descripción, Open Graph y canonical por página.
-- Accesible: navegación por teclado con foco visible, etiquetas en botones de icono, `prefers-reduced-motion`.
+- Enlaces a secciones (`/help#account`, `/product/:id#reviews`…) con scroll suave, también dentro de la misma página (`router-scrolling.ts`). El resto de navegaciones empiezan arriba y atrás/adelante recupera la posición.
+- Accesible: enlace "Skip to content", navegación por teclado con foco visible, etiquetas en botones de icono, `prefers-reduced-motion` (sin animaciones ni scroll suave).
 
 ## Identidad visual
 
 Logo, favicon y paleta en [`brand/`](brand/README.md) (SVG con el texto trazado y exportaciones PNG).
 
-| Token | Hex |
-|---|---|
-| Night cabinet (fondo) | `#15112B` |
-| Cabinet panel (superficies) | `#211A40` |
-| Coin magenta (acciones) | `#FF4F9A` |
-| CRT cyan (enlaces, foco) | `#4FE3E8` |
-| Token yellow (valoraciones) | `#FFD23F` |
+### Paleta
+
+La paleta es **escalonada**, siguiendo [Refactoring UI](https://refactoringui.com/previews/building-your-color-palette/). Cada color tiene 11 tonos fijos, del `50` (más claro) al `950` (más oscuro), definidos en el bloque `@theme` de `src/styles.scss`. Nada se calcula con `lighten()`/`darken()`.
+
+| Escala | Tono base | Uso |
+|---|---|---|
+| `gray` (azul violeta) | `950` `#15112B` · `50` `#EEEAFE` | Fondos (950–700) y texto (300–50) |
+| `magenta` | `400` `#FF4F9A` | Primario, acciones |
+| `cyan` | `400` `#4FE3E8` | Enlaces, foco, hover de tarjetas |
+| `yellow` | `400` `#FFD23F` | Valoraciones |
+| `green` / `red` | `400` | Éxito / error |
+
+Los templates usan **alias semánticos** que apuntan a un solo tono: `night`, `panel`, `panel-raised`, `bezel`, `ink`, `muted`, `magenta`, `cyan`, `token`, `success` y `danger`. Así un papel se cambia en un único sitio. La paleta por defecto de Tailwind está desactivada y el tema de Angular Material lee los mismos tonos. Todo el texto normal cumple el contraste WCAG AA.
+
+### Estados de interacción
+
+Todos los hover siguen las mismas reglas, documentadas en `src/styles.scss`:
+
+- Texto de navegación (cabecera, footer, listas laterales, pestañas): de `muted` a `ink`.
+- Filas y botones sin borde: velo translúcido `.state-layer`, el mismo que los botones de icono de Material.
+- Enlaces dentro del contenido: subrayado.
+- Tarjetas, marcos de imagen y chips: el borde pasa a cyan.
+- Campos de texto: borde `gray-500` en hover y cyan con foco.
 
 Tipografías: **Chakra Petch** (titulares, precios) y **Figtree** (texto).
 
@@ -57,11 +74,12 @@ src/app/
 ├── components/        # Componentes reutilizables (tarjeta, rating, avatar, estados vacíos…)
 ├── data/              # Catálogo y reseñas (products.data.ts)
 ├── directives/        # ViewPanel
-├── layout/            # Cabecera y acciones
+├── layout/            # Cabecera, acciones de cuenta, buscador, menú móvil y footer
 ├── models/            # Tipos y lógica pura (summarizeReviews, calculateTotals)
 ├── pages/             # Páginas lazy-loaded por ruta
 ├── services/          # SeoManager, Toaster
-└── ecommerce-store.ts # Store global con NgRx Signals
+├── ecommerce-store.ts # Store global con NgRx Signals
+└── router-scrolling.ts # Scroll suave a #anclas y posición al navegar
 ```
 
 ## Inicio rápido
@@ -79,8 +97,17 @@ Abre `http://localhost:4200/`.
 |---------|-------------|
 | `npm start` | Servidor de desarrollo |
 | `npm run build` | Build de producción |
+| `npm run build:ghpages` | Build de producción para GitHub Pages (dominio propio, `base-href=/`) |
 | `npm test` | Tests unitarios con Karma |
-| `npm run deploy` | Publica en GitHub Pages |
+| `npm run deploy` | Publica en GitHub Pages a mano con `ng deploy` |
+
+## Despliegue
+
+Cada push a `main` lanza el workflow [`.github/workflows/deploy-gh-pages.yml`](.github/workflows/deploy-gh-pages.yml). Este ejecuta `npm run build:ghpages` y publica `dist/ng-ecommerce/browser` en la rama `gh-pages` con el dominio `ecommerce.davidbahillo.es`. No hace falta ejecutar `npm run deploy`.
+
+```bash
+git push origin main   # compila y publica en un par de minutos (pestaña Actions)
+```
 
 El despliegue en GitHub Pages es una SPA (build de cliente) con el redireccionamiento de `public/404.html`. Los archivos `server.ts` y `app.routes.server.ts` están preparados para SSR, pero el SSR no está activado en `angular.json`.
 

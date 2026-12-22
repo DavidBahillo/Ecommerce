@@ -19,8 +19,8 @@ import { StarRating } from '../../../components/star-rating/star-rating';
           <div class="flex items-center gap-3 text-sm">
             <dt class="w-12 shrink-0 text-muted">{{ row.star }} {{ row.star === 1 ? 'star' : 'stars' }}</dt>
             <dd class="flex flex-1 items-center gap-3">
-              <span class="h-2 flex-1 overflow-hidden rounded-full bg-night">
-                <span class="block h-full rounded-full bg-token" [style.width.%]="row.percentage"></span>
+              <span class="h-2 flex-1 overflow-hidden rounded-full bg-subtle">
+                <span class="block h-full rounded-full bg-rating" [style.width.%]="row.percentage"></span>
               </span>
               <span class="w-4 text-right tabular-nums text-muted">{{ row.count }}</span>
             </dd>

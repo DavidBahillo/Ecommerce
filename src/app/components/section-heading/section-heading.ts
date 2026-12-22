@@ -15,7 +15,7 @@ import { MatIcon } from '@angular/material/icon';
         }
       </div>
       @if (link()) {
-        <a [routerLink]="link()" class="inline-flex items-center gap-1 font-semibold text-cyan hover:underline">
+        <a [routerLink]="link()" class="inline-flex items-center gap-1 font-semibold text-link hover:underline">
           {{ linkLabel() }}
           <mat-icon class="small" aria-hidden="true">chevron_right</mat-icon>
         </a>

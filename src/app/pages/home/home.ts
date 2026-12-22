@@ -57,8 +57,8 @@ const ABOUT_IMAGE = 'https://images.unsplash.com/photo-1511512578047-dfb36704642
       @if (featured(); as product) {
         <div class="relative pb-10 lg:pb-0">
           <a [routerLink]="['/product', product.id]" class="group block" [attr.aria-label]="'View ' + product.name">
-            <div class="cartridge bg-bezel p-px transition-colors group-hover:bg-cyan group-focus-visible:bg-cyan [--notch:56px]">
-              <div class="cartridge relative aspect-[4/3.4] bg-panel [--notch:56px]">
+            <div class="cartridge bg-line p-px transition-colors group-hover:bg-primary group-focus-visible:bg-primary [--notch:56px]">
+              <div class="cartridge relative aspect-[4/3.4] bg-surface [--notch:56px]">
                 <img
                   [ngSrc]="product.imageUrl"
                   fill
@@ -72,10 +72,10 @@ const ABOUT_IMAGE = 'https://images.unsplash.com/photo-1511512578047-dfb36704642
             </div>
           </a>
           <div
-            class="absolute bottom-0 left-4 right-4 flex items-center justify-between gap-4 rounded border border-bezel bg-night/95 p-4 backdrop-blur sm:left-auto sm:right-6 sm:w-80 lg:-bottom-6"
+            class="absolute bottom-0 left-4 right-4 flex items-center justify-between gap-4 rounded border border-line bg-surface/95 p-4 shadow-sm backdrop-blur sm:left-auto sm:right-6 sm:w-80 lg:-bottom-6"
           >
             <div class="min-w-0">
-              <p class="text-xs font-semibold text-cyan">Just landed</p>
+              <p class="text-xs font-semibold text-secondary">Just landed</p>
               <a [routerLink]="['/product', product.id]" class="block truncate font-semibold hover:underline">
                 {{ product.name }}
               </a>
@@ -88,11 +88,11 @@ const ABOUT_IMAGE = 'https://images.unsplash.com/photo-1511512578047-dfb36704642
     </section>
 
     <!-- Perks --------------------------------------------------------------->
-    <section class="border-y border-bezel bg-panel/50" aria-label="Store perks">
+    <section class="border-y border-line bg-surface" aria-label="Store perks">
       <ul class="mx-auto grid max-w-[1200px] grid-cols-2 gap-6 px-4 py-6 lg:grid-cols-4">
         @for (perk of perks; track perk.title) {
           <li class="flex items-start gap-3">
-            <mat-icon class="shrink-0 text-cyan" aria-hidden="true">{{ perk.icon }}</mat-icon>
+            <mat-icon class="shrink-0 text-primary" aria-hidden="true">{{ perk.icon }}</mat-icon>
             <div>
               <p class="font-semibold">{{ perk.title }}</p>
               <p class="text-sm text-muted">{{ perk.text }}</p>
@@ -110,10 +110,10 @@ const ABOUT_IMAGE = 'https://images.unsplash.com/photo-1511512578047-dfb36704642
           @for (tile of categoryTiles(); track tile.slug) {
             <li>
               <a [routerLink]="['/products', tile.slug]" class="group block">
-                <div class="cartridge bg-bezel p-px transition-colors group-hover:bg-cyan group-focus-visible:bg-cyan">
-                  <div class="cartridge relative aspect-square bg-panel">
+                <div class="cartridge bg-line p-px transition-colors group-hover:bg-primary group-focus-visible:bg-primary">
+                  <div class="cartridge relative aspect-square bg-surface">
                     <img [ngSrc]="tile.image" fill sizes="(max-width: 1024px) 50vw, 25vw" alt="" class="object-cover opacity-80 transition-opacity group-hover:opacity-100" />
-                    <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-night via-night/80 to-transparent p-4 pt-12">
+                    <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-surface via-surface/80 to-transparent p-4 pt-12">
                       <p class="font-display text-xl font-bold">{{ tile.label }}</p>
                       <p class="text-sm text-muted">{{ tile.count }} products</p>
                     </div>
@@ -164,11 +164,11 @@ const ABOUT_IMAGE = 'https://images.unsplash.com/photo-1511512578047-dfb36704642
         <app-section-heading title="What players are saying" subtitle="Recent five-star reviews from the shop." />
         <ul class="grid gap-4 md:grid-cols-3">
           @for (item of highlightedReviews(); track item.review.id) {
-            <li class="flex flex-col rounded border border-bezel bg-panel p-5">
+            <li class="flex flex-col rounded border border-line bg-surface p-5">
               <app-star-rating [rating]="item.review.rating" />
               <p class="mt-3 font-semibold">{{ item.review.title }}</p>
               <p class="mt-2 flex-1 text-muted">{{ item.review.comment }}</p>
-              <div class="mt-5 flex items-center gap-3 border-t border-bezel pt-4">
+              <div class="mt-5 flex items-center gap-3 border-t border-line pt-4">
                 <app-avatar [name]="item.review.userName" [size]="36" />
                 <div class="min-w-0 flex-1 text-sm">
                   <p class="flex justify-between gap-2">
@@ -178,7 +178,7 @@ const ABOUT_IMAGE = 'https://images.unsplash.com/photo-1511512578047-dfb36704642
                   <a
                     [routerLink]="['/product', item.productId]"
                     fragment="reviews"
-                    class="block truncate text-cyan hover:underline"
+                    class="block truncate text-link hover:underline"
                     >{{ item.productName }}</a
                   >
                 </div>
@@ -189,7 +189,7 @@ const ABOUT_IMAGE = 'https://images.unsplash.com/photo-1511512578047-dfb36704642
       </section>
 
       <!-- About teaser ------------------------------------------------------>
-      <section class="grid items-center gap-8 rounded border border-bezel bg-panel p-6 md:grid-cols-2 md:p-10">
+      <section class="grid items-center gap-8 rounded border border-line bg-surface p-6 md:grid-cols-2 md:p-10">
         <div class="cartridge relative aspect-[4/3] [--notch:32px]">
           <img [ngSrc]="aboutImage" fill sizes="(max-width: 768px) 100vw, 50vw" alt="Rows of arcade cabinets in a dark game room" class="object-cover" />
         </div>

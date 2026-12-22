@@ -24,13 +24,13 @@ import { FREE_SHIPPING_THRESHOLD, OrderTotals, TAX_RATE } from '../../models/car
           <dt class="text-muted">Estimated tax ({{ taxPercent }}%)</dt>
           <dd class="tabular-nums">{{ totals().tax | currency }}</dd>
         </div>
-        <div class="mt-2 flex justify-between gap-3 border-t border-bezel pt-3 text-lg font-bold">
+        <div class="mt-2 flex justify-between gap-3 border-t border-line pt-3 text-lg font-bold">
           <dt>Total</dt>
           <dd class="font-display text-2xl tabular-nums">{{ totals().total | currency }}</dd>
         </div>
       </dl>
       @if (amountToFreeShipping() > 0) {
-        <p class="mt-3 text-sm text-cyan">
+        <p class="mt-3 text-sm text-secondary">
           Add {{ amountToFreeShipping() | currency }} more for free shipping.
         </p>
       }

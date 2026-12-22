@@ -46,7 +46,7 @@ const HERO_IMAGE = 'https://images.unsplash.com/photo-1511512578047-dfb367046420
           <ul class="mt-4 flex flex-col gap-5">
             @for (promise of promises; track promise.title) {
               <li class="flex gap-4">
-                <mat-icon class="shrink-0 text-cyan" aria-hidden="true">{{ promise.icon }}</mat-icon>
+                <mat-icon class="shrink-0 text-primary" aria-hidden="true">{{ promise.icon }}</mat-icon>
                 <div>
                   <p class="font-semibold">{{ promise.title }}</p>
                   <p class="text-muted">{{ promise.text }}</p>
@@ -58,7 +58,7 @@ const HERO_IMAGE = 'https://images.unsplash.com/photo-1511512578047-dfb367046420
       </div>
 
       <section class="mx-auto max-w-[1200px] px-4">
-        <div class="flex flex-col items-start gap-5 rounded border border-bezel bg-panel p-8 md:flex-row md:items-center md:justify-between">
+        <div class="flex flex-col items-start gap-5 rounded border border-line bg-surface p-8 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 class="text-2xl font-bold">Rated {{ rating().average.toFixed(1) }} out of 5 by our customers</h2>
             <p class="mt-1 text-muted">Based on {{ rating().count }} reviews across the shop.</p>

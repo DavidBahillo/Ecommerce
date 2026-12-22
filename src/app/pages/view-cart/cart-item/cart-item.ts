@@ -11,7 +11,7 @@ import { EcommerceStore } from '../../../ecommerce-store';
   selector: 'app-cart-item',
   imports: [QtySelector, MatIcon, MatIconButton, RouterLink, CurrencyPipe, NgOptimizedImage],
   template: `
-    <div class="flex gap-4 border-b border-bezel py-5 first:pt-0 last:border-b-0 last:pb-0">
+    <div class="flex gap-4 border-b border-line py-5 first:pt-0 last:border-b-0 last:pb-0">
       <a [routerLink]="['/product', item().product.id]" class="shrink-0" tabindex="-1" aria-hidden="true">
         <img
           [ngSrc]="item().product.imageUrl"

@@ -44,7 +44,7 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
       <h2 id="auth-title" class="mt-4 text-2xl font-bold">{{ title() }}</h2>
       <p class="mt-1 text-sm text-muted">{{ intro() }}</p>
 
-      <div role="tablist" aria-label="Account" class="mt-6 grid grid-cols-2 rounded border border-bezel bg-night p-1">
+      <div role="tablist" aria-label="Account" class="mt-6 grid grid-cols-2 rounded border border-line bg-page p-1">
         @for (tab of tabs; track tab.mode) {
           <button
             type="button"
@@ -54,7 +54,7 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
             aria-controls="auth-panel"
             [tabIndex]="mode() === tab.mode ? 0 : -1"
             class="state-layer h-9 rounded-sm text-sm font-semibold"
-            [class]="mode() === tab.mode ? 'bg-panel-raised text-ink' : 'text-muted hover:text-ink'"
+            [class]="mode() === tab.mode ? 'bg-surface text-ink shadow-sm' : 'text-muted hover:text-ink'"
             (click)="mode.set(tab.mode)"
             (keydown.arrowRight)="switchTab()"
             (keydown.arrowLeft)="switchTab()"
@@ -98,9 +98,9 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
           </form>
 
           <div class="my-5 flex items-center gap-3 text-xs text-muted" aria-hidden="true">
-            <span class="h-px flex-1 bg-bezel"></span>
+            <span class="h-px flex-1 bg-line"></span>
             or
-            <span class="h-px flex-1 bg-bezel"></span>
+            <span class="h-px flex-1 bg-line"></span>
           </div>
           <button type="button" matButton="outlined" class="!h-11 w-full" (click)="useDemoAccount()">
             <mat-icon>sports_esports</mat-icon>

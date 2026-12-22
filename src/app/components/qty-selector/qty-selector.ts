@@ -6,7 +6,7 @@ import { MatIcon } from '@angular/material/icon';
   selector: 'app-qty-selector',
   imports: [MatIconButton, MatIcon],
   template: `
-    <div class="inline-flex items-center rounded border border-bezel" role="group" [attr.aria-label]="label()">
+    <div class="inline-flex items-center rounded border border-line-strong" role="group" [attr.aria-label]="label()">
       <button
         matIconButton
         class="small"

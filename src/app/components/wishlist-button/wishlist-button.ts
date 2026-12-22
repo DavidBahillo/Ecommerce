@@ -10,8 +10,8 @@ import { Product } from '../../models/products';
   template: `
     <button
       matIconButton
-      class="!bg-night/80 backdrop-blur"
-      [class.!text-magenta]="isInWishlist()"
+      class="!bg-surface/80 backdrop-blur"
+      [class.!text-primary]="isInWishlist()"
       [attr.aria-pressed]="isInWishlist()"
       [attr.aria-label]="(isInWishlist() ? 'Remove from wishlist: ' : 'Add to wishlist: ') + product().name"
       (click)="store.toggleWishlist(product())"

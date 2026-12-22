@@ -8,7 +8,7 @@ import { Avatar } from '../../../components/avatar/avatar';
   selector: 'app-view-review-item',
   imports: [StarRating, DatePipe, Avatar],
   template: `
-    <article class="flex gap-4 border-b border-bezel py-5 last:border-b-0">
+    <article class="flex gap-4 border-b border-line py-5 last:border-b-0">
       <app-avatar [name]="review().userName" />
       <div class="min-w-0 flex-1">
         <div class="flex flex-wrap items-baseline justify-between gap-x-3">

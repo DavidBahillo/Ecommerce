@@ -7,7 +7,7 @@ import { MatIcon } from '@angular/material/icon';
   imports: [MatIcon],
   template: `
     <div class="flex flex-col items-center px-4 py-16 text-center">
-      <span class="cartridge mb-5 flex h-16 w-16 items-center justify-center bg-panel-raised text-cyan">
+      <span class="cartridge mb-5 flex h-16 w-16 items-center justify-center bg-primary-soft text-primary">
         <mat-icon aria-hidden="true">{{ icon() }}</mat-icon>
       </span>
       @if (pageTitle()) {

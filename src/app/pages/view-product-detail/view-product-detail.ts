@@ -17,8 +17,8 @@ import { ViewReviews } from './view-reviews/view-reviews';
 
       @if (store.selectedProduct(); as product) {
         <div class="mt-4 mb-10 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
-          <div class="cartridge self-start bg-bezel p-px [--notch:36px]">
-            <div class="cartridge relative aspect-square bg-panel [--notch:36px]">
+          <div class="cartridge self-start bg-line p-px [--notch:36px]">
+            <div class="cartridge relative aspect-square bg-surface [--notch:36px]">
               <img
                 [ngSrc]="product.imageUrl"
                 fill

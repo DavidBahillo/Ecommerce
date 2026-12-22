@@ -8,7 +8,7 @@ import { SUPPORT_EMAIL } from '../../models/policies';
   selector: 'app-footer',
   imports: [RouterLink, NewsletterForm],
   template: `
-    <footer class="mt-16 border-t border-bezel bg-panel/40">
+    <footer class="mt-16 border-t border-line bg-surface">
       <div class="mx-auto grid max-w-[1200px] grid-cols-2 gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div class="col-span-2 max-w-sm md:col-span-1">
           <img src="logo.svg" alt="Side Quest Supply" class="h-10 w-auto" width="257" height="64" />
@@ -36,7 +36,7 @@ import { SUPPORT_EMAIL } from '../../models/policies';
           </nav>
         }
       </div>
-      <div class="border-t border-bezel">
+      <div class="border-t border-line">
         <div
           class="mx-auto flex max-w-[1200px] flex-col gap-2 px-4 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between"
         >

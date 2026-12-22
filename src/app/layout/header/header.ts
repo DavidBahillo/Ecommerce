@@ -30,7 +30,7 @@ import { CATEGORY_IMAGE_PRODUCT, CATEGORY_LINKS } from '../navigation';
     NgOptimizedImage,
   ],
   template: `
-    <p class="bg-magenta px-4 py-1.5 text-center text-xs font-semibold text-night sm:text-sm">
+    <p class="bg-primary px-4 py-1.5 text-center text-xs font-semibold text-white sm:text-sm">
       Free shipping on orders over {{ freeShipping | currency: 'USD' : 'symbol' : '1.0-0' }}
       <span class="hidden sm:inline">
         and
@@ -38,7 +38,7 @@ import { CATEGORY_IMAGE_PRODUCT, CATEGORY_LINKS } from '../navigation';
         on everything</span
       >
     </p>
-    <header class="sticky top-0 z-20 border-b border-bezel bg-night/95 backdrop-blur">
+    <header class="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur">
       <div class="mx-auto flex h-16 max-w-[1200px] items-center gap-2 px-2 sm:px-4 lg:gap-6">
         <button matIconButton class="lg:!hidden" aria-label="Open menu" (click)="openMobileNav()">
           <mat-icon>menu</mat-icon>
@@ -89,9 +89,9 @@ import { CATEGORY_IMAGE_PRODUCT, CATEGORY_LINKS } from '../navigation';
                 </a>
               }
             </div>
-            <div class="mt-2 border-t border-bezel pt-2">
+            <div class="mt-2 border-t border-line pt-2">
               <a mat-menu-item routerLink="/products/all">
-                <mat-icon class="!text-cyan">grid_view</mat-icon>
+                <mat-icon class="!text-primary">grid_view</mat-icon>
                 <span class="font-semibold">Shop all gear</span>
               </a>
             </div>
@@ -136,7 +136,7 @@ import { CATEGORY_IMAGE_PRODUCT, CATEGORY_LINKS } from '../navigation';
       background: transparent;
     }
     .nav-link.active::after {
-      background: var(--color-magenta);
+      background: var(--color-primary);
     }
     .category-tile {
       height: auto;

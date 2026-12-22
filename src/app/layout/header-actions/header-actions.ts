@@ -95,7 +95,7 @@ import { openAuthDialog } from '../../components/auth-dialog/open-auth-dialog';
       color: var(--color-ink);
     }
     .account-trigger[aria-expanded='true'] {
-      background: var(--color-panel-raised);
+      background: var(--color-subtle);
     }
     @media (min-width: 640px) {
       .account-trigger {

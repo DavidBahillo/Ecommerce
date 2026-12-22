@@ -11,7 +11,7 @@ import { EcommerceStore } from '../../../ecommerce-store';
   template: `
     <aside appViewPanel class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex items-center gap-3">
-        <mat-icon class="text-magenta" aria-hidden="true">favorite</mat-icon>
+        <mat-icon class="text-primary" aria-hidden="true">favorite</mat-icon>
         <p>
           <span class="font-semibold">
             {{ store.wishlistCount() }} {{ store.wishlistCount() === 1 ? 'item' : 'items' }} in your wishlist.

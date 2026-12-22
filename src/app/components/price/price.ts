@@ -8,7 +8,7 @@ import { Product, discountPercent, isOnSale } from '../../models/products';
   imports: [CurrencyPipe],
   template: `
     <span class="flex flex-wrap items-baseline gap-x-2">
-      <span class="font-display font-bold" [class]="sizeClass()" [class.text-magenta]="onSale()">
+      <span class="font-display font-bold" [class]="sizeClass()" [class.text-primary]="onSale()">
         {{ product().price | currency }}
       </span>
       @if (onSale()) {
@@ -16,7 +16,7 @@ import { Product, discountPercent, isOnSale } from '../../models/products';
           <span class="sr-only">was </span>{{ product().compareAtPrice | currency }}
         </s>
         @if (size() === 'lg') {
-          <span class="text-sm font-semibold text-magenta">Save {{ discount() }}%</span>
+          <span class="text-sm font-semibold text-primary">Save {{ discount() }}%</span>
         }
       }
     </span>

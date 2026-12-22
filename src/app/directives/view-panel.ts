@@ -4,7 +4,7 @@ import { Directive } from '@angular/core';
 @Directive({
   selector: '[appViewPanel]',
   host: {
-    class: 'block rounded border border-bezel bg-panel p-4 sm:p-6',
+    class: 'block rounded border border-line bg-surface p-4 sm:p-6',
   },
 })
 export class ViewPanel {}

@@ -14,7 +14,7 @@ import { DELIVERY_DAYS, PROCESSING_DAYS } from '../../models/policies';
     <div class="mx-auto max-w-[1200px] px-4 py-10">
       @if (store.lastOrder(); as order) {
         <div class="mb-8 flex items-start gap-4">
-          <span class="cartridge flex h-14 w-14 shrink-0 items-center justify-center bg-success text-night [--notch:14px]">
+          <span class="cartridge flex h-14 w-14 shrink-0 items-center justify-center bg-success text-white [--notch:14px]">
             <mat-icon aria-hidden="true">check</mat-icon>
           </span>
           <div>

@@ -18,7 +18,7 @@ import { Product, summarizeReviews } from '../../models/products';
   template: `
     <div class="flex flex-col">
       <div class="flex items-center gap-3">
-        <a [routerLink]="['/products', product().category]" class="text-sm font-semibold text-cyan hover:underline">
+        <a [routerLink]="['/products', product().category]" class="text-sm font-semibold text-link hover:underline">
           {{ product().category | titlecase }}
         </a>
         <app-product-badges [product]="product()" />
@@ -45,23 +45,23 @@ import { Product, summarizeReviews } from '../../models/products';
           Add to cart
         </button>
         <button matButton="outlined" [attr.aria-pressed]="isInWishlist()" (click)="store.toggleWishlist(product())">
-          <mat-icon [class.text-magenta]="isInWishlist()">{{ isInWishlist() ? 'favorite' : 'favorite_border' }}</mat-icon>
+          <mat-icon [class.text-primary]="isInWishlist()">{{ isInWishlist() ? 'favorite' : 'favorite_border' }}</mat-icon>
           {{ isInWishlist() ? 'In your wishlist' : 'Add to wishlist' }}
         </button>
       </div>
 
-      <ul class="mt-8 flex flex-col gap-3 border-t border-bezel pt-6 text-sm text-muted">
+      <ul class="mt-8 flex flex-col gap-3 border-t border-line pt-6 text-sm text-muted">
         <li class="flex items-center gap-3">
-          <mat-icon class="small text-cyan">local_shipping</mat-icon>
+          <mat-icon class="small text-muted">local_shipping</mat-icon>
           Free shipping on orders over {{ freeShippingThreshold | currency: 'USD' : 'symbol' : '1.0-0' }}
         </li>
         <li class="flex items-center gap-3">
-          <mat-icon class="small text-cyan">autorenew</mat-icon>
+          <mat-icon class="small text-muted">autorenew</mat-icon>
           {{ returnDays }}-day returns
         </li>
         @if (hasWarranty()) {
           <li class="flex items-center gap-3">
-            <mat-icon class="small text-cyan">verified_user</mat-icon>
+            <mat-icon class="small text-muted">verified_user</mat-icon>
             {{ warrantyYears }}-year warranty
           </li>
         }

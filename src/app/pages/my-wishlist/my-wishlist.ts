@@ -28,7 +28,7 @@ import { EmptyState } from '../../components/empty-state/empty-state';
               <button
                 cardAction
                 matIconButton
-                class="!bg-night/80 backdrop-blur"
+                class="!bg-surface/80 backdrop-blur"
                 [attr.aria-label]="'Remove ' + product.name + ' from wishlist'"
                 (click)="store.removeFromWishlist(product)"
               >

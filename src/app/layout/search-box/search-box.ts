@@ -19,7 +19,7 @@ import { MatIcon } from '@angular/material/icon';
         [value]="initial()"
         placeholder="Search gear"
         autocomplete="off"
-        class="h-10 w-full rounded border border-bezel bg-panel pl-10 pr-3 text-ink placeholder:text-muted transition-colors hover:border-gray-500 focus:border-cyan focus:outline-none"
+        class="h-10 w-full rounded border border-line-strong bg-page pl-10 pr-3 text-ink placeholder:text-muted transition-colors hover:border-gray-700 focus:border-focus focus:bg-surface focus:outline-none"
       />
     </form>
   `,

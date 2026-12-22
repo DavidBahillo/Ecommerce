@@ -34,7 +34,7 @@ import { SUPPORT_EMAIL, SUPPORT_HOURS } from '../../models/policies';
         </p>
 
         @if (sent()) {
-          <div class="mt-8 rounded border border-green-800 bg-green-950 p-6" role="status">
+          <div class="mt-8 rounded border border-green-200 bg-success-soft p-6" role="status">
             <h2 class="flex items-center gap-2 text-2xl font-bold">
               <mat-icon class="text-success" aria-hidden="true">check_circle</mat-icon>
               Message sent
@@ -80,7 +80,7 @@ import { SUPPORT_EMAIL, SUPPORT_HOURS } from '../../models/policies';
       </div>
 
       <aside class="flex flex-col gap-4 self-start">
-        <div class="rounded border border-bezel bg-panel p-6">
+        <div class="rounded border border-line bg-surface p-6">
           <h2 class="text-xl font-bold">Other ways to reach us</h2>
           <dl class="mt-4 flex flex-col gap-4">
             <div>
@@ -97,12 +97,12 @@ import { SUPPORT_EMAIL, SUPPORT_HOURS } from '../../models/policies';
             </div>
           </dl>
         </div>
-        <div class="rounded border border-bezel bg-panel p-6">
+        <div class="rounded border border-line bg-surface p-6">
           <h2 class="text-xl font-bold">Quick answers</h2>
           <ul class="mt-3 flex flex-col gap-2">
-            <li><a routerLink="/help" fragment="shipping" class="text-cyan hover:underline">Shipping costs and times</a></li>
-            <li><a routerLink="/help" fragment="returns" class="text-cyan hover:underline">Returns and refunds</a></li>
-            <li><a routerLink="/account/orders" class="text-cyan hover:underline">Your orders</a></li>
+            <li><a routerLink="/help" fragment="shipping" class="text-link hover:underline">Shipping costs and times</a></li>
+            <li><a routerLink="/help" fragment="returns" class="text-link hover:underline">Returns and refunds</a></li>
+            <li><a routerLink="/account/orders" class="text-link hover:underline">Your orders</a></li>
           </ul>
         </div>
       </aside>

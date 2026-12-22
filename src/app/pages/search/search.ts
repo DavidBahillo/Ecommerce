@@ -50,7 +50,7 @@ import { SearchBox } from '../../layout/search-box/search-box';
               <li>
                 <a
                   [routerLink]="['/products', section.slug]"
-                  class="inline-block rounded border border-bezel bg-panel px-3 py-1.5 text-sm font-semibold transition-colors hover:border-cyan hover:text-cyan"
+                  class="inline-block rounded border border-line bg-surface px-3 py-1.5 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
                   >{{ section.label }}</a
                 >
               </li>

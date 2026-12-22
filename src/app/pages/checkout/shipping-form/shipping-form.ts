@@ -12,7 +12,7 @@ import type { ShippingFormGroup } from '../checkout';
   template: `
     <section appViewPanel aria-labelledby="shipping-title">
       <h2 id="shipping-title" class="mb-5 flex items-center gap-2 text-2xl font-bold">
-        <mat-icon class="text-cyan" aria-hidden="true">local_shipping</mat-icon>
+        <mat-icon class="text-muted" aria-hidden="true">local_shipping</mat-icon>
         Shipping address
       </h2>
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2" [formGroup]="form()">

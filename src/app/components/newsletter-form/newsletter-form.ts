@@ -19,9 +19,9 @@ import { Toaster } from '../../services/toaster';
             type="email"
             autocomplete="email"
             placeholder="you@example.com"
-            class="h-10 min-w-0 flex-1 rounded border bg-night px-3 text-ink placeholder:text-muted focus:border-cyan focus:outline-none"
+            class="h-10 min-w-0 flex-1 rounded border bg-surface px-3 text-ink placeholder:text-muted focus:border-focus focus:outline-none"
             [class.border-danger]="error()"
-            [class.border-bezel]="!error()"
+            [class.border-line-strong]="!error()"
             [attr.aria-invalid]="error()"
             [attr.aria-describedby]="error() ? id() + '-error' : null"
           />

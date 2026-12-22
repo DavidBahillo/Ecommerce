@@ -15,9 +15,9 @@ import { ProductBadges } from '../product-badges/product-badges';
   imports: [MatIcon, MatButton, RouterLink, StarRating, StockStatus, Price, ProductBadges, TitleCasePipe, NgOptimizedImage],
   template: `
     <!-- Outer layer draws the border, including the diagonal of the notched corner. -->
-    <article class="cartridge h-full bg-bezel p-px transition-colors hover:bg-cyan focus-within:bg-cyan">
-      <div class="cartridge relative flex h-full flex-col bg-panel">
-        <div class="relative aspect-square overflow-hidden bg-night">
+    <article class="cartridge h-full bg-line p-px transition-colors hover:bg-primary focus-within:bg-primary">
+      <div class="cartridge relative flex h-full flex-col bg-surface">
+        <div class="relative aspect-square overflow-hidden bg-page">
           <img
             [ngSrc]="product().imageUrl"
             fill
@@ -34,7 +34,7 @@ import { ProductBadges } from '../product-badges/product-badges';
         </div>
 
         <div class="flex flex-1 flex-col gap-2 p-4">
-          <span class="text-xs font-semibold text-cyan">{{ product().category | titlecase }}</span>
+          <span class="text-xs font-semibold text-secondary">{{ product().category | titlecase }}</span>
           <h3 class="text-lg font-bold">
             <a
               [routerLink]="['/product', product().id]"

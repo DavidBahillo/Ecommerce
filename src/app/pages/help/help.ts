@@ -130,9 +130,9 @@ const TOPICS: Topic[] = [
           <a
             routerLink="/help"
             [fragment]="topic.id"
-            class="inline-flex items-center gap-2 rounded border border-bezel bg-panel px-4 py-2 font-semibold transition-colors hover:border-cyan hover:text-cyan"
+            class="inline-flex items-center gap-2 rounded border border-line bg-surface px-4 py-2 font-semibold transition-colors hover:border-primary hover:text-primary"
           >
-            <mat-icon class="small text-cyan" aria-hidden="true">{{ topic.icon }}</mat-icon>
+            <mat-icon class="small text-primary" aria-hidden="true">{{ topic.icon }}</mat-icon>
             {{ topic.title }}
           </a>
         }
@@ -145,7 +145,7 @@ const TOPICS: Topic[] = [
               <h2 [id]="topic.id + '-title'" class="mb-4 text-2xl font-bold">{{ topic.title }}</h2>
               <mat-accordion multi>
                 @for (faq of topic.faqs; track faq.q) {
-                  <mat-expansion-panel class="!rounded !border !border-bezel !bg-panel !shadow-none">
+                  <mat-expansion-panel class="!rounded !border !border-line !bg-surface !shadow-none">
                     <mat-expansion-panel-header>
                       <mat-panel-title class="!font-semibold">{{ faq.q }}</mat-panel-title>
                     </mat-expansion-panel-header>
@@ -157,7 +157,7 @@ const TOPICS: Topic[] = [
           }
         </div>
 
-        <aside class="self-start rounded border border-bezel bg-panel p-6 lg:sticky lg:top-24">
+        <aside class="self-start rounded border border-line bg-surface p-6 lg:sticky lg:top-24">
           <h2 class="text-xl font-bold">Still need help?</h2>
           <p class="mt-2 text-muted">Our team answers {{ supportHours }}, usually within one business day.</p>
           <p class="mt-4 font-semibold">{{ supportEmail }}</p>

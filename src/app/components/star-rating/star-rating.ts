@@ -6,7 +6,7 @@ import { MatIcon } from '@angular/material/icon';
   imports: [MatIcon],
   template: `
     <div class="flex items-center gap-2">
-      <span class="flex items-center text-token" role="img" [attr.aria-label]="label()">
+      <span class="flex items-center text-rating" role="img" [attr.aria-label]="label()">
         @for (star of stars(); track $index) {
           <mat-icon class="star" [class.empty]="star === 'star_border'" aria-hidden="true">{{ star }}</mat-icon>
         }
@@ -21,7 +21,7 @@ import { MatIcon } from '@angular/material/icon';
       height: 18px;
     }
     .star.empty {
-      color: var(--color-bezel);
+      color: var(--color-line);
     }
   `,
 })

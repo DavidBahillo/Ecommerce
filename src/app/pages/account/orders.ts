@@ -26,7 +26,7 @@ import { EmptyState } from '../../components/empty-state/empty-state';
             <li>
               <a
                 [routerLink]="['/account/orders', order.id]"
-                class="group flex flex-col gap-4 rounded border border-bezel bg-panel p-5 transition-colors hover:border-cyan sm:flex-row sm:items-center"
+                class="group flex flex-col gap-4 rounded border border-line bg-surface p-5 transition-colors hover:border-primary sm:flex-row sm:items-center"
               >
                 <div class="flex -space-x-3">
                   @for (item of order.items.slice(0, 3); track item.product.id) {
@@ -35,7 +35,7 @@ import { EmptyState } from '../../components/empty-state/empty-state';
                       width="56"
                       height="56"
                       alt=""
-                      class="h-14 w-14 rounded border-2 border-panel object-cover"
+                      class="h-14 w-14 rounded border-2 border-surface object-cover"
                     />
                   }
                 </div>
@@ -51,7 +51,7 @@ import { EmptyState } from '../../components/empty-state/empty-state';
                   Paid
                 </span>
                 <span class="font-display text-xl font-bold tabular-nums">{{ order.total | currency }}</span>
-                <mat-icon class="!hidden text-muted group-hover:text-cyan sm:!block" aria-hidden="true">chevron_right</mat-icon>
+                <mat-icon class="!hidden text-muted group-hover:text-primary sm:!block" aria-hidden="true">chevron_right</mat-icon>
               </a>
             </li>
           }

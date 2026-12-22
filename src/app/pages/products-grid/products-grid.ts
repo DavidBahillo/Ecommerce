@@ -45,11 +45,11 @@ import { WishlistButton } from '../../components/wishlist-button/wishlist-button
                   class="state-layer flex h-10 items-center gap-3 rounded px-3 text-[0.9375rem]"
                   [class]="
                     item.slug === category()
-                      ? 'bg-panel-raised font-semibold text-ink'
+                      ? 'bg-primary-soft font-semibold text-primary'
                       : 'text-muted hover:text-ink'
                   "
                 >
-                  <mat-icon class="small" [class.text-cyan]="item.slug === category()" aria-hidden="true">{{
+                  <mat-icon class="small" aria-hidden="true">{{
                     item.icon
                   }}</mat-icon>
                   <span class="flex-1">{{ item.label }}</span>

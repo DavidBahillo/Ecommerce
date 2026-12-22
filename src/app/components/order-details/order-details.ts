@@ -33,7 +33,7 @@ import { SummarizeOrder } from '../summarize-order/summarize-order';
         <h2 id="order-items-title" class="mb-3 text-xl font-bold">Items ({{ itemCount() }})</h2>
         <ul class="flex flex-col">
           @for (item of order().items; track item.product.id) {
-            <li class="flex items-center gap-4 border-b border-bezel py-3 last:border-b-0">
+            <li class="flex items-center gap-4 border-b border-line py-3 last:border-b-0">
               <img
                 [ngSrc]="item.product.imageUrl"
                 width="56"
