@@ -14,7 +14,7 @@ Demo: [ecommerce.davidbahillo.es](https://ecommerce.davidbahillo.es)
 |------|-----------|
 | Framework | Angular 20 (standalone, zoneless, signals) |
 | Estado | NgRx Signals + `@angular-architects/ngrx-toolkit` (persistencia en `localStorage`) |
-| UI | Angular Material 20 (tema oscuro propio) + Tailwind CSS 4 |
+| UI | Angular Material 20 (tema claro propio) + Tailwind CSS 4 |
 | Imágenes | `NgOptimizedImage` con loader propio para Unsplash |
 | Notificaciones | @ngxpert/hot-toast |
 | Tests | Jasmine + Karma |
@@ -43,27 +43,35 @@ Logo, favicon y paleta en [`brand/`](brand/README.md) (SVG con el texto trazado 
 
 ### Paleta
 
-La paleta es **escalonada**, siguiendo [Refactoring UI](https://refactoringui.com/previews/building-your-color-palette/). Cada color tiene 11 tonos fijos, del `50` (más claro) al `950` (más oscuro), definidos en el bloque `@theme` de `src/styles.scss`. Nada se calcula con `lighten()`/`darken()`.
+Paleta **clara y escalonada**, basada en los colores de GAME (game.es) y siguiendo [Refactoring UI](https://refactoringui.com/previews/building-your-color-palette/). Cada color tiene tonos fijos, del `50` (más claro) al `950` (más oscuro; `900` en `gray`), definidos en el bloque `@theme` de `src/styles.scss`. Nada se calcula con `lighten()`/`darken()`.
 
-| Escala | Tono base | Uso |
+| Escala | Tonos principales | Uso |
 |---|---|---|
-| `gray` (azul violeta) | `950` `#15112B` · `50` `#EEEAFE` | Fondos (950–700) y texto (300–50) |
-| `magenta` | `400` `#FF4F9A` | Primario, acciones |
-| `cyan` | `400` `#4FE3E8` | Enlaces, foco, hover de tarjetas |
-| `yellow` | `400` `#FFD23F` | Valoraciones |
-| `green` / `red` | `400` | Éxito / error |
+| `gray` | `50` `#F7F7F7` · `200` `#CACFCD` · `700` `#4E5756` · `900` `#1D2727` | Fondo, bordes, texto secundario y texto |
+| `magenta` | `700` `#A8007D` | Primario: acciones, rebajas, navegación activa |
+| `blue` | `700` `#004ECA` · `800` `#0041A8` | Enlaces y foco (`700`), etiquetas secundarias (`800`) |
+| `yellow` | `500` `#E6B400` | Valoraciones |
+| `green` / `red` | `600` `#167616` / `600` `#B31414` | Éxito / error |
 
-Los templates usan **alias semánticos** que apuntan a un solo tono: `night`, `panel`, `panel-raised`, `bezel`, `ink`, `muted`, `magenta`, `cyan`, `token`, `success` y `danger`. Así un papel se cambia en un único sitio. La paleta por defecto de Tailwind está desactivada y el tema de Angular Material lee los mismos tonos. Todo el texto normal cumple el contraste WCAG AA.
+Los templates usan **alias semánticos** que apuntan a un solo tono, así un papel se cambia en un único sitio:
+
+- Superficies: `page`, `surface`, `subtle`
+- Bordes: `line`, `line-strong`
+- Texto: `ink`, `muted`, `link`
+- Marca: `primary`, `primary-soft`, `secondary`
+- Estados: `focus`, `rating`, `success`, `success-soft`, `danger`, `danger-soft`
+
+La paleta por defecto de Tailwind está desactivada y el tema de Angular Material lee los mismos tonos. Los colores de texto están elegidos para cumplir el contraste WCAG AA; los ratios están anotados en `src/styles.scss`.
 
 ### Estados de interacción
 
 Todos los hover siguen las mismas reglas, documentadas en `src/styles.scss`:
 
-- Texto de navegación (cabecera, footer, listas laterales, pestañas): de `muted` a `ink`.
+- Texto de navegación (cabecera, footer, listas laterales, pestañas): de `muted` a `ink`. La página actual se marca con el color primario.
 - Filas y botones sin borde: velo translúcido `.state-layer`, el mismo que los botones de icono de Material.
 - Enlaces dentro del contenido: subrayado.
-- Tarjetas, marcos de imagen y chips: el borde pasa a cyan.
-- Campos de texto: borde `gray-500` en hover y cyan con foco.
+- Tarjetas, marcos de imagen y chips: el borde pasa a `primary`; en los chips, también el texto.
+- Campos de texto: borde `line-strong`, `gray-700` en hover y `focus` (azul) con foco.
 
 Tipografías: **Chakra Petch** (titulares, precios) y **Figtree** (texto).
 
