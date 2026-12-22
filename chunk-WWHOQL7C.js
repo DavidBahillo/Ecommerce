@@ -1,1 +1,0 @@
-import{aa as r}from"./chunk-2YMXAXPB.js";var t=class e{static \u0275fac=function(i){return new(i||e)};static \u0275dir=r({type:e,selectors:[["","appViewPanel",""]],hostAttrs:[1,"block","rounded","border","border-bezel","bg-panel","p-4","sm:p-6"]})};export{t as a};
