@@ -31,7 +31,7 @@ import { CATEGORY_LINKS, COLLECTION_LINKS, INFO_LINKS } from '../navigation';
                   [routerLink]="item.link"
                   routerLinkActive="!bg-primary-soft !text-primary"
                   mat-dialog-close
-                  class="state-layer flex h-11 items-center gap-3 rounded px-3 font-semibold text-muted hover:text-ink"
+                  class="state-layer flex h-11 items-center gap-3 px-3 font-semibold text-muted hover:text-ink"
                 >
                   <mat-icon aria-hidden="true">{{ item.icon }}</mat-icon>
                   {{ item.label }}

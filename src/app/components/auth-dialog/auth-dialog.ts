@@ -44,7 +44,7 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
       <h2 id="auth-title" class="mt-4 text-2xl font-bold">{{ title() }}</h2>
       <p class="mt-1 text-sm text-muted">{{ intro() }}</p>
 
-      <div role="tablist" aria-label="Account" class="mt-6 grid grid-cols-2 rounded border border-line bg-page p-1">
+      <div role="tablist" aria-label="Account" class="mt-6 grid grid-cols-2 border border-line bg-page p-1">
         @for (tab of tabs; track tab.mode) {
           <button
             type="button"
@@ -53,7 +53,7 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
             [attr.aria-selected]="mode() === tab.mode"
             aria-controls="auth-panel"
             [tabIndex]="mode() === tab.mode ? 0 : -1"
-            class="state-layer h-9 rounded-sm text-sm font-semibold"
+            class="state-layer h-9 text-sm font-semibold"
             [class]="mode() === tab.mode ? 'bg-surface text-ink shadow-sm' : 'text-muted hover:text-ink'"
             (click)="mode.set(tab.mode)"
             (keydown.arrowRight)="switchTab()"

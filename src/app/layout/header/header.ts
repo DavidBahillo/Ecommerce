@@ -44,7 +44,7 @@ import { CATEGORY_IMAGE_PRODUCT, CATEGORY_LINKS } from '../navigation';
           <mat-icon>menu</mat-icon>
         </button>
 
-        <a routerLink="/" class="flex shrink-0 items-center rounded" aria-label="Side Quest Supply home">
+        <a routerLink="/" class="flex shrink-0 items-center" aria-label="Side Quest Supply home">
           <img src="logo.svg" alt="" class="hidden h-10 w-auto sm:block" width="257" height="64" />
           <img src="logo-mark.svg" alt="" class="h-9 w-9 sm:hidden" width="64" height="64" />
         </a>

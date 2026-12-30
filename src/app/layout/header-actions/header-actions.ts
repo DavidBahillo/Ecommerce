@@ -89,7 +89,6 @@ import { openAuthDialog } from '../../components/auth-dialog/open-auth-dialog';
       gap: 0.5rem;
       height: 40px;
       padding: 0 0.5rem;
-      border-radius: 4px; /* same shape as the icon buttons next to it */
       font-size: 0.875rem;
       font-weight: 600;
       color: var(--color-ink);

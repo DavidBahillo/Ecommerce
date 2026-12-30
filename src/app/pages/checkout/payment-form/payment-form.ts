@@ -14,7 +14,7 @@ import { ViewPanel } from '../../../directives/view-panel';
       </h2>
       <mat-radio-group value="stripe" aria-label="Payment method">
         <mat-radio-button value="stripe">
-          <span class="inline-flex items-center rounded border border-line bg-surface px-2 py-1">
+          <span class="inline-flex items-center border border-line bg-surface px-2 py-1">
             <img src="stripe-logo.png" alt="Stripe" class="h-5 w-auto" />
           </span>
         </mat-radio-button>

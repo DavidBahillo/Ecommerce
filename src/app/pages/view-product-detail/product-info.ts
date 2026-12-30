@@ -24,7 +24,7 @@ import { Product, summarizeReviews } from '../../models/products';
       </div>
       <h1 class="mt-2 text-3xl font-bold sm:text-4xl">{{ product().name }}</h1>
 
-      <a [routerLink]="[]" fragment="reviews" class="mt-3 self-start rounded hover:underline">
+      <a [routerLink]="[]" fragment="reviews" class="mt-3 self-start hover:underline">
         <app-star-rating tone="muted" [rating]="summary().average">
           {{ summary().average.toFixed(1) }} from {{ summary().count }} {{ summary().count === 1 ? 'review' : 'reviews' }}
         </app-star-rating>

@@ -42,7 +42,7 @@ import { WishlistButton } from '../../components/wishlist-button/wishlist-button
                   [routerLink]="item.link"
                   [attr.aria-current]="item.slug === category() ? 'page' : null"
                   (click)="onCategorySelect()"
-                  class="state-layer flex h-10 items-center gap-3 rounded px-3 text-[0.9375rem]"
+                  class="state-layer flex h-10 items-center gap-3 px-3 text-[0.9375rem]"
                   [class]="
                     item.slug === category()
                       ? 'bg-primary-soft font-semibold text-primary'

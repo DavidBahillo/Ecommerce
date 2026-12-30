@@ -93,7 +93,7 @@ const DOCS: LegalDoc[] = [
             <li>
               <a
                 [routerLink]="['/legal', doc.slug]"
-                class="state-layer block rounded px-3 py-2 font-semibold"
+                class="state-layer block px-3 py-2 font-semibold"
                 [class]="doc.slug === page() ? 'bg-primary-soft text-primary' : 'text-muted hover:text-ink'"
                 [attr.aria-current]="doc.slug === page() ? 'page' : null"
                 >{{ doc.title }}</a

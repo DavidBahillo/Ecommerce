@@ -41,7 +41,7 @@ const SLIDE_MS = 6000;
           <a matButton="filled" routerLink="/products/all" class="!h-12 !px-6">Shop all gear</a>
           <a matButton="outlined" routerLink="/products/sale" class="!h-12 !px-6">See what's on sale</a>
         </div>
-        <a routerLink="/products/all" class="mt-8 inline-flex items-center gap-3 rounded text-sm text-muted transition-colors hover:text-ink">
+        <a routerLink="/products/all" class="mt-8 inline-flex items-center gap-3 text-sm text-muted transition-colors hover:text-ink">
           <app-star-rating [rating]="storeRating().average" />
           <span>
             <span class="font-semibold text-ink">{{ storeRating().average.toFixed(1) }} out of 5</span>
@@ -85,8 +85,8 @@ const SLIDE_MS = 6000;
           </a>
 
           <!-- Console -->
-          <div class="relative z-10 rounded border border-line bg-surface shadow-sm">
-            <div class="mx-2 h-2 rounded-b-sm bg-ink sm:mx-4" aria-hidden="true"></div>
+          <div class="relative z-10 border border-line bg-surface shadow-sm">
+            <div class="mx-2 h-2 bg-ink sm:mx-4" aria-hidden="true"></div>
             <div class="flex items-center gap-3 p-4">
               @for (item of [product]; track item.id) {
                 <div class="info flex min-w-0 flex-1 items-center gap-4" [class.booting]="previous() !== null">

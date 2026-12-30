@@ -172,6 +172,7 @@ html {
       error: var(--color-danger),
       on-error: var(--color-white),
       on-error-container: var(--color-red-800), // form field error, on hover
+      corner-extra-small: 0px, // square corners everywhere (select panel, form fields, menus)
     )
   );
 }
@@ -192,14 +193,14 @@ body {
 
   @include mat.dialog-overrides(
     (
-      container-shape: 4px,
+      container-shape: 0px,
       container-color: var(--color-surface),
     )
   );
   @include mat.menu-overrides(
     (
       container-color: var(--color-surface),
-      container-shape: 4px,
+      container-shape: 0px,
     )
   );
   @include mat.badge-overrides(
@@ -287,11 +288,11 @@ button[matButton],
 a[matButton] {
   @include mat.button-overrides(
     (
-      filled-container-shape: 4px,
-      outlined-container-shape: 4px,
-      text-container-shape: 4px,
-      protected-container-shape: 4px,
-      tonal-container-shape: 4px,
+      filled-container-shape: 0px,
+      outlined-container-shape: 0px,
+      text-container-shape: 0px,
+      protected-container-shape: 0px,
+      tonal-container-shape: 0px,
       filled-horizontal-padding: 16px,
       outlined-horizontal-padding: 16px,
       text-horizontal-padding: 12px,
@@ -323,7 +324,7 @@ button[matIconButton],
 a[matIconButton] {
   @include mat.icon-button-overrides(
     (
-      container-shape: 4px,
+      container-shape: 0px,
       icon-color: var(--color-ink),
     )
   );
@@ -458,7 +459,7 @@ mat-form-field {
   );
   @include mat.form-field-overrides(
     (
-      outlined-container-shape: 4px,
+      outlined-container-shape: 0px,
       outlined-outline-color: var(--color-line-strong),
       // A step darker than the resting border (gray-500).
       outlined-hover-outline-color: var(--color-gray-700),
@@ -493,7 +494,7 @@ mat-sidenav {
   @include mat.list-overrides(
     (
       active-indicator-color: var(--color-primary-soft),
-      active-indicator-shape: 4px,
+      active-indicator-shape: 0px,
       list-item-one-line-container-height: 44px,
       list-item-label-text-color: var(--color-muted),
       list-item-hover-label-text-color: var(--color-ink),
@@ -506,7 +507,7 @@ mat-sidenav {
   background: var(--color-surface) !important;
   color: var(--color-ink) !important;
   border: 1px solid var(--color-line);
-  border-radius: 4px !important;
+  border-radius: 0 !important;
   font-family: var(--font-sans);
 }
 

@@ -7,7 +7,7 @@ import { MatIcon } from '@angular/material/icon';
   imports: [MatIconButton, MatIcon],
   template: `
     <div
-      class="inline-flex items-center rounded border"
+      class="inline-flex items-center border"
       [class]="disabled() ? 'border-line bg-subtle' : 'border-line-strong'"
       role="group"
       [attr.aria-label]="label()"

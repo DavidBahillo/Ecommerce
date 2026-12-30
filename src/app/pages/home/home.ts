@@ -113,7 +113,7 @@ const ABOUT_IMAGE = 'https://images.unsplash.com/photo-1511512578047-dfb36704642
         <app-section-heading title="What players are saying" subtitle="Recent five-star reviews from the shop." />
         <ul class="grid gap-4 md:grid-cols-3">
           @for (item of highlightedReviews(); track item.review.id) {
-            <li class="flex flex-col rounded border border-line bg-surface p-5">
+            <li class="flex flex-col border border-line bg-surface p-5">
               <app-star-rating [rating]="item.review.rating" />
               <p class="mt-3 font-semibold">{{ item.review.title }}</p>
               <p class="mt-2 flex-1 text-muted">{{ item.review.comment }}</p>
@@ -138,7 +138,7 @@ const ABOUT_IMAGE = 'https://images.unsplash.com/photo-1511512578047-dfb36704642
       </section>
 
       <!-- About teaser ------------------------------------------------------>
-      <section class="grid items-center gap-8 rounded border border-line bg-surface p-6 md:grid-cols-2 md:p-10">
+      <section class="grid items-center gap-8 border border-line bg-surface p-6 md:grid-cols-2 md:p-10">
         <div class="cartridge relative aspect-[4/3] [--notch:32px]">
           <img [ngSrc]="aboutImage" fill sizes="(max-width: 768px) 100vw, 50vw" alt="Rows of arcade cabinets in a dark game room" class="object-cover" />
         </div>
