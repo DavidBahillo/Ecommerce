@@ -6,12 +6,18 @@ import { MatIcon } from '@angular/material/icon';
   selector: 'app-qty-selector',
   imports: [MatIconButton, MatIcon],
   template: `
-    <div class="inline-flex items-center rounded border border-line-strong" role="group" [attr.aria-label]="label()">
+    <div
+      class="inline-flex items-center rounded border"
+      [class]="disabled() ? 'border-line bg-subtle' : 'border-line-strong'"
+      role="group"
+      [attr.aria-label]="label()"
+      [attr.aria-disabled]="disabled() || null"
+    >
       <button
         matIconButton
         class="small"
         aria-label="Decrease quantity"
-        [disabled]="quantity() <= 1"
+        [disabled]="disabled() || quantity() <= 1"
         (click)="update(quantity() - 1)"
       >
         <mat-icon>remove</mat-icon>
@@ -22,7 +28,8 @@ import { MatIcon } from '@angular/material/icon';
         max="99"
         inputmode="numeric"
         aria-label="Quantity"
-        class="w-12 bg-transparent text-center font-semibold [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+        class="w-12 bg-transparent text-center font-semibold [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none disabled:cursor-default disabled:text-gray-600"
+        [disabled]="disabled()"
         [value]="quantity()"
         (change)="onInput($any($event.target).value)"
       />
@@ -30,7 +37,7 @@ import { MatIcon } from '@angular/material/icon';
         matIconButton
         class="small"
         aria-label="Increase quantity"
-        [disabled]="quantity() >= 99"
+        [disabled]="disabled() || quantity() >= 99"
         (click)="update(quantity() + 1)"
       >
         <mat-icon>add</mat-icon>
@@ -41,6 +48,7 @@ import { MatIcon } from '@angular/material/icon';
 export class QtySelector {
   quantity = input(1);
   label = input('Quantity');
+  disabled = input(false);
   qtyUpdate = output<number>();
 
   update(quantity: number) {

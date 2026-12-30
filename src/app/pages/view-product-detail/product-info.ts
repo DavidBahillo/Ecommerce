@@ -5,7 +5,6 @@ import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { QtySelector } from '../../components/qty-selector/qty-selector';
 import { StarRating } from '../../components/star-rating/star-rating';
-import { StockStatus } from '../../components/stock-status/stock-status';
 import { EcommerceStore } from '../../ecommerce-store';
 import { FREE_SHIPPING_THRESHOLD, RETURN_DAYS, WARRANTY_YEARS } from '../../models/policies';
 import { Price } from '../../components/price/price';
@@ -14,7 +13,7 @@ import { Product, summarizeReviews } from '../../models/products';
 
 @Component({
   selector: 'app-product-info',
-  imports: [MatButton, MatIcon, CurrencyPipe, TitleCasePipe, RouterLink, QtySelector, StockStatus, StarRating, Price, ProductBadges],
+  imports: [MatButton, MatIcon, CurrencyPipe, TitleCasePipe, RouterLink, QtySelector, StarRating, Price, ProductBadges],
   template: `
     <div class="flex flex-col">
       <div class="flex items-center gap-3">
@@ -26,23 +25,22 @@ import { Product, summarizeReviews } from '../../models/products';
       <h1 class="mt-2 text-3xl font-bold sm:text-4xl">{{ product().name }}</h1>
 
       <a [routerLink]="[]" fragment="reviews" class="mt-3 self-start rounded hover:underline">
-        <app-star-rating [rating]="summary().average">
+        <app-star-rating tone="muted" [rating]="summary().average">
           {{ summary().average.toFixed(1) }} from {{ summary().count }} {{ summary().count === 1 ? 'review' : 'reviews' }}
         </app-star-rating>
       </a>
 
       <p class="mt-5 max-w-prose leading-relaxed text-muted">{{ product().description }}</p>
 
-      <div class="mt-6 flex flex-wrap items-center gap-4">
-        <app-price [product]="product()" size="lg" />
-        <app-stock-status [inStock]="product().inStock" />
-      </div>
+      <app-price class="mt-6 block" [product]="product()" size="lg" />
 
       <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <app-qty-selector [quantity]="quantity()" (qtyUpdate)="quantity.set($event)" />
+        <app-qty-selector [quantity]="quantity()" [disabled]="!product().inStock" (qtyUpdate)="quantity.set($event)" />
         <button matButton="filled" [disabled]="!product().inStock" (click)="store.addToCart(product(), quantity())">
-          <mat-icon>add_shopping_cart</mat-icon>
-          Add to cart
+          @if (product().inStock) {
+            <mat-icon>add_shopping_cart</mat-icon>
+          }
+          {{ product().inStock ? 'Add to cart' : 'Out of stock' }}
         </button>
         <button matButton="outlined" [attr.aria-pressed]="isInWishlist()" (click)="store.toggleWishlist(product())">
           <mat-icon [class.text-primary]="isInWishlist()">{{ isInWishlist() ? 'favorite' : 'favorite_border' }}</mat-icon>

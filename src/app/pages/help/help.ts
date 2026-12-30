@@ -128,9 +128,9 @@ const TOPICS: Topic[] = [
       <nav class="mt-8 flex flex-wrap gap-2" aria-label="Help topics">
         @for (topic of topics; track topic.id) {
           <a
+            matButton="outlined"
             routerLink="/help"
             [fragment]="topic.id"
-            class="inline-flex items-center gap-2 rounded border border-line bg-surface px-4 py-2 font-semibold transition-colors hover:border-primary hover:text-primary"
           >
             <mat-icon class="small text-primary" aria-hidden="true">{{ topic.icon }}</mat-icon>
             {{ topic.title }}

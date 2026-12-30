@@ -246,11 +246,11 @@ h3,
    - Navigation text (muted): header nav, footer, side lists, tabs → text-ink on hover.
      The current page is marked with the primary color: a magenta underline in the header,
      bg-primary-soft + text-primary in side lists.
-   - Rows and pills with no border (side lists, tabs, account button) → .state-layer,
-     the same translucent hover layer as Material's icon buttons and menu items.
+   - Buttons → a color fill that runs from top to bottom, one color per type (see "button hover").
+   - Rows with no border (side lists, tabs) → .state-layer, the same translucent hover layer
+     as Material's menu items.
    - Links inside content (text-link blue, or ink titles) → hover:underline.
    - Bordered cards and image tiles → border turns primary (hover:border-primary, bg-primary frame).
-     Chips also turn their text primary.
    - Text inputs → border line-strong, gray-700 on hover, focus blue on focus. */
 @layer base {
   a {
@@ -346,6 +346,101 @@ button[matIconButton].small {
       state-layer-size: 36px,
     )
   );
+}
+
+/* -------------------------------------------------------------- button hover
+   Every button fills with color from top to bottom, and the fill leaves through the bottom.
+   The color depends only on the type of button:
+   - filled   → darker magenta
+   - outlined → magenta with white text (red for .danger)
+   - text, icon and account buttons (.soft-button) → soft pink with magenta text (soft red for .danger)
+   The fill is a background image, so it sits over any background color and under the label.
+   It replaces Material's hover layer; the focus and pressed layers are kept. */
+button[matButton],
+a[matButton],
+button[matIconButton],
+a[matIconButton],
+.soft-button {
+  --fill: var(--color-primary-soft);
+  --fill-text: var(--color-primary);
+
+  background-image: linear-gradient(var(--fill), var(--fill));
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: 100% 0;
+  transition:
+    background-size 300ms ease-out,
+    color 300ms ease-out,
+    border-color 300ms ease-out;
+
+  @include mat.button-overrides(
+    (
+      filled-hover-state-layer-opacity: 0,
+      outlined-hover-state-layer-opacity: 0,
+      text-hover-state-layer-opacity: 0,
+    )
+  );
+  @include mat.icon-button-overrides(
+    (
+      hover-state-layer-opacity: 0,
+    )
+  );
+
+  &.danger {
+    --fill: var(--color-danger-soft);
+    --fill-text: var(--color-danger);
+  }
+}
+
+button[matButton='filled'],
+a[matButton='filled'] {
+  --fill: var(--color-magenta-900);
+  --fill-text: var(--color-white);
+}
+
+button[matButton='outlined'],
+a[matButton='outlined'] {
+  --fill: var(--color-primary);
+  --fill-text: var(--color-white);
+
+  &.danger {
+    --fill: var(--color-danger);
+    --fill-text: var(--color-white);
+  }
+}
+
+// Touch screens keep :hover after a tap, so the fill is only for devices with a pointer.
+@media (hover: hover) {
+  button[matButton],
+  a[matButton],
+  button[matIconButton],
+  a[matIconButton],
+  .soft-button {
+    &:hover:not(:disabled) {
+      background-position: top;
+      background-size: 100% 100%;
+      color: var(--fill-text);
+
+      @include mat.button-overrides(
+        (
+          filled-label-text-color: var(--fill-text),
+          outlined-label-text-color: var(--fill-text),
+          outlined-outline-color: var(--fill),
+          text-label-text-color: var(--fill-text),
+        )
+      );
+      @include mat.icon-button-overrides(
+        (
+          icon-color: var(--fill-text),
+        )
+      );
+
+      // Icons with their own color (text-primary) would disappear on the fill.
+      .mat-icon {
+        color: inherit;
+      }
+    }
+  }
 }
 
 mat-icon.small {

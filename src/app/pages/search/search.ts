@@ -1,5 +1,6 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { MatButton } from '@angular/material/button';
 import { EcommerceStore } from '../../ecommerce-store';
 import { SHOP_SECTIONS, searchProducts } from '../../models/products';
 import { ProductCard } from '../../components/product-card/product-card';
@@ -9,7 +10,7 @@ import { SearchBox } from '../../layout/search-box/search-box';
 
 @Component({
   selector: 'app-search',
-  imports: [RouterLink, ProductCard, WishlistButton, EmptyState, SearchBox],
+  imports: [RouterLink, MatButton, ProductCard, WishlistButton, EmptyState, SearchBox],
   template: `
     <div class="mx-auto max-w-[1200px] px-4 py-8">
       <h1 class="text-3xl font-bold sm:text-4xl">
@@ -49,8 +50,8 @@ import { SearchBox } from '../../layout/search-box/search-box';
             @for (section of sections; track section.slug) {
               <li>
                 <a
+                  matButton="outlined"
                   [routerLink]="['/products', section.slug]"
-                  class="inline-block rounded border border-line bg-surface px-3 py-1.5 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
                   >{{ section.label }}</a
                 >
               </li>

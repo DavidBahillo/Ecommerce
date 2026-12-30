@@ -5,22 +5,23 @@ import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 
 import { EcommerceStore } from '../../ecommerce-store';
-import { CATEGORIES, isOnSale, productsForSection, SHOP_SECTIONS, summarizeReviews } from '../../models/products';
+import { CATEGORIES, isOnSale, productsForSection, SHOP_SECTIONS } from '../../models/products';
 import { FREE_SHIPPING_THRESHOLD, RETURN_DAYS, WARRANTY_YEARS, DELIVERY_DAYS } from '../../models/policies';
 import { ProductCard } from '../../components/product-card/product-card';
 import { WishlistButton } from '../../components/wishlist-button/wishlist-button';
 import { SectionHeading } from '../../components/section-heading/section-heading';
 import { StarRating } from '../../components/star-rating/star-rating';
 import { Avatar } from '../../components/avatar/avatar';
-import { Price } from '../../components/price/price';
 import { CATEGORY_IMAGE_PRODUCT } from '../../layout/navigation';
+import { Hero } from './hero/hero';
+import { HERO_PRODUCT_IDS } from './hero/hero-slides';
 
-const FEATURED_PRODUCT_ID = 6;
 const ABOUT_IMAGE = 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=900&h=900&fit=crop&auto=format&q=75';
 
 @Component({
   selector: 'app-home',
   imports: [
+    Hero,
     RouterLink,
     NgOptimizedImage,
     DatePipe,
@@ -31,61 +32,9 @@ const ABOUT_IMAGE = 'https://images.unsplash.com/photo-1511512578047-dfb36704642
     SectionHeading,
     StarRating,
     Avatar,
-    Price,
   ],
   template: `
-    <!-- Hero ---------------------------------------------------------------->
-    <section class="mx-auto grid max-w-[1200px] items-center gap-10 px-4 pt-10 pb-16 lg:grid-cols-[1.05fr_1fr] lg:pt-16">
-      <div>
-        <h1 class="hero-title font-display font-bold">Gear for every side quest.</h1>
-        <p class="mt-5 max-w-lg text-lg text-muted">
-          Controllers, cabinets, apparel and tabletop treasures, picked by players and shipped from Portland.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a matButton="filled" routerLink="/products/all" class="!h-12 !px-6">Shop all gear</a>
-          <a matButton="outlined" routerLink="/products/sale" class="!h-12 !px-6">See what's on sale</a>
-        </div>
-        <a routerLink="/products/all" class="mt-8 inline-flex items-center gap-3 rounded text-sm text-muted transition-colors hover:text-ink">
-          <app-star-rating [rating]="storeRating().average" />
-          <span>
-            <span class="font-semibold text-ink">{{ storeRating().average.toFixed(1) }} out of 5</span>
-            from {{ storeRating().count }} customer reviews
-          </span>
-        </a>
-      </div>
-
-      @if (featured(); as product) {
-        <div class="relative pb-10 lg:pb-0">
-          <a [routerLink]="['/product', product.id]" class="group block" [attr.aria-label]="'View ' + product.name">
-            <div class="cartridge bg-line p-px transition-colors group-hover:bg-primary group-focus-visible:bg-primary [--notch:56px]">
-              <div class="cartridge relative aspect-[4/3.4] bg-surface [--notch:56px]">
-                <img
-                  [ngSrc]="product.imageUrl"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  alt=""
-                  class="object-cover"
-                  [style.viewTransitionName]="'product-image-' + product.id"
-                />
-              </div>
-            </div>
-          </a>
-          <div
-            class="absolute bottom-0 left-4 right-4 flex items-center justify-between gap-4 rounded border border-line bg-surface/95 p-4 shadow-sm backdrop-blur sm:left-auto sm:right-6 sm:w-80 lg:-bottom-6"
-          >
-            <div class="min-w-0">
-              <p class="text-xs font-semibold text-secondary">Just landed</p>
-              <a [routerLink]="['/product', product.id]" class="block truncate font-semibold hover:underline">
-                {{ product.name }}
-              </a>
-              <app-price [product]="product" />
-            </div>
-            <a matButton="filled" [routerLink]="['/product', product.id]" class="shrink-0">View</a>
-          </div>
-        </div>
-      }
-    </section>
+    <app-hero />
 
     <!-- Perks --------------------------------------------------------------->
     <section class="border-y border-line bg-surface" aria-label="Store perks">
@@ -204,13 +153,6 @@ const ABOUT_IMAGE = 'https://images.unsplash.com/photo-1511512578047-dfb36704642
       </section>
     </div>
   `,
-  styles: `
-    .hero-title {
-      font-size: clamp(2.75rem, 7vw, 5.25rem);
-      line-height: 0.95;
-      letter-spacing: -0.03em;
-    }
-  `,
 })
 export default class Home {
   store = inject(EcommerceStore);
@@ -227,10 +169,6 @@ export default class Home {
     { icon: 'lock', title: 'Secure checkout', text: 'Payments handled by Stripe.' },
   ];
 
-  featured = computed(() => this.store.products().find((p) => p.id === FEATURED_PRODUCT_ID));
-
-  storeRating = computed(() => summarizeReviews(this.store.products().flatMap((p) => p.reviews)));
-
   categoryTiles = computed(() =>
     CATEGORIES.map((slug) => {
       const products = productsForSection(this.store.products(), slug);
@@ -243,13 +181,17 @@ export default class Home {
     }),
   );
 
-  /** The featured product is already in the hero, so the row skips it. */
+  /** The hero products are already on the page, so these rows skip them. */
   newArrivals = computed(() =>
     productsForSection(this.store.products(), 'new')
-      .filter((p) => p.id !== FEATURED_PRODUCT_ID)
+      .filter((p) => !HERO_PRODUCT_IDS.has(p.id))
       .slice(0, 4),
   );
-  onSale = computed(() => productsForSection(this.store.products(), 'sale').slice(0, 4));
+  onSale = computed(() =>
+    productsForSection(this.store.products(), 'sale')
+      .filter((p) => !HERO_PRODUCT_IDS.has(p.id))
+      .slice(0, 4),
+  );
   maxDiscount = computed(() =>
     Math.max(
       0,

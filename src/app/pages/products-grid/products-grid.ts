@@ -62,7 +62,7 @@ import { WishlistButton } from '../../components/wishlist-button/wishlist-button
       </mat-sidenav>
 
       <mat-sidenav-content class="px-4 py-6 sm:px-8">
-        <div class="mb-8 max-w-[1200px]">
+        <div class="mb-4 max-w-[1200px]">
           @if (isMobile()) {
             <button matButton="outlined" class="mb-4" (click)="drawerOpen.set(true)">
               <mat-icon>tune</mat-icon>
@@ -70,10 +70,10 @@ import { WishlistButton } from '../../components/wishlist-button/wishlist-button
             </button>
           }
           <h1 class="text-4xl font-bold sm:text-5xl">{{ title() }}</h1>
-          <p class="mt-2 max-w-xl text-muted">
-            {{ intro() }}
-            <span class="text-ink">{{ products().length }} products.</span>
-          </p>
+          <div class="mt-2 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+            <p class="max-w-xl text-muted">{{ intro() }}</p>
+            <p class="ml-auto whitespace-nowrap">{{ products().length }} products</p>
+          </div>
         </div>
 
         <div class="responsive-grid max-w-[1200px]">

@@ -14,7 +14,7 @@ import { WriteReview } from '../write-review/write-review';
   selector: 'app-view-reviews',
   imports: [ViewPanel, RatingSummary, ViewReviewItem, MatButton, MatIcon, WriteReview],
   template: `
-    <section id="reviews" appViewPanel class="scroll-mt-20" aria-labelledby="reviews-title">
+    <section id="reviews" appViewPanel class="scroll-mt-20 px-6 sm:px-10 lg:px-12" aria-labelledby="reviews-title">
       <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h2 id="reviews-title" class="text-2xl font-bold">Customer reviews</h2>
         @if (!store.writeReview()) {

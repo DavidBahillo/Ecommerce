@@ -68,9 +68,10 @@ La paleta por defecto de Tailwind está desactivada y el tema de Angular Materia
 Todos los hover siguen las mismas reglas, documentadas en `src/styles.scss`:
 
 - Texto de navegación (cabecera, footer, listas laterales, pestañas): de `muted` a `ink`. La página actual se marca con el color primario.
-- Filas y botones sin borde: velo translúcido `.state-layer`, el mismo que los botones de icono de Material.
+- Botones: relleno de color de arriba abajo, con un color por tipo. `filled` pasa a un magenta más oscuro, `outlined` a magenta con texto blanco (rojo en `.danger`), y los de texto, de icono y el de cuenta (`.soft-button`) a rosa suave con texto magenta.
+- Filas sin borde (listas laterales, pestañas): velo translúcido `.state-layer`, el mismo que los menús de Material.
 - Enlaces dentro del contenido: subrayado.
-- Tarjetas, marcos de imagen y chips: el borde pasa a `primary`; en los chips, también el texto.
+- Tarjetas y marcos de imagen: el borde pasa a `primary`.
 - Campos de texto: borde `line-strong`, `gray-700` en hover y `focus` (azul) con foco.
 
 Tipografías: **Chakra Petch** (titulares, precios) y **Figtree** (texto).

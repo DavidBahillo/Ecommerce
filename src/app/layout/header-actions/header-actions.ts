@@ -18,7 +18,7 @@ import { openAuthDialog } from '../../components/auth-dialog/open-auth-dialog';
       @if (store.user(); as user) {
         <button
           type="button"
-          class="account-trigger state-layer"
+          class="account-trigger soft-button"
           [matMenuTriggerFor]="userMenu"
           [attr.aria-label]="'Account menu for ' + user.name"
         >
@@ -54,7 +54,7 @@ import { openAuthDialog } from '../../components/auth-dialog/open-auth-dialog';
           </button>
         </mat-menu>
       } @else {
-        <button type="button" class="account-trigger state-layer" (click)="openAuth()" aria-label="Sign in or create an account">
+        <button type="button" class="account-trigger soft-button" (click)="openAuth()" aria-label="Sign in or create an account">
           <mat-icon aria-hidden="true">person_outline</mat-icon>
           <span class="hidden sm:inline">Sign in</span>
         </button>
@@ -95,7 +95,7 @@ import { openAuthDialog } from '../../components/auth-dialog/open-auth-dialog';
       color: var(--color-ink);
     }
     .account-trigger[aria-expanded='true'] {
-      background: var(--color-subtle);
+      background-color: var(--color-subtle);
     }
     @media (min-width: 640px) {
       .account-trigger {

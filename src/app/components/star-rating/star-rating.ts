@@ -6,7 +6,7 @@ import { MatIcon } from '@angular/material/icon';
   imports: [MatIcon],
   template: `
     <div class="flex items-center gap-2">
-      <span class="flex items-center text-rating" role="img" [attr.aria-label]="label()">
+      <span class="flex items-center" [class]="tone() === 'muted' ? 'text-muted' : 'text-rating'" role="img" [attr.aria-label]="label()">
         @for (star of stars(); track $index) {
           <mat-icon class="star" [class.empty]="star === 'star_border'" aria-hidden="true">{{ star }}</mat-icon>
         }
@@ -27,6 +27,8 @@ import { MatIcon } from '@angular/material/icon';
 })
 export class StarRating {
   rating = input.required<number>();
+  /** `muted` draws grey stars, for the rating line under a product title. */
+  tone = input<'rating' | 'muted'>('rating');
 
   /** Rounded to the nearest half star, so 4.3 shows 4½ and 4.8 shows 5. */
   stars = computed(() => {
