@@ -131,6 +131,8 @@
 
 html {
   color-scheme: light;
+  /* Inherited, so inner scroll areas (menus, dialogs) match: thumb, then track. */
+  scrollbar-color: var(--color-primary) var(--color-page);
 
   @include mat.theme(
     (
